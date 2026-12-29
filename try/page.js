@@ -3,7 +3,7 @@ import { addressIn, look, told } from "./chain.js";
 import { RULES, concerns, facts } from "./market.js";
 import { unlooped } from "./loop.js";
 import { spoken } from "./spoken.js";
-import { REFUSED, forbidden, refused } from "./limit.js";
+import { BARRED, REFUSED, barred, forbidden, refused } from "./limit.js";
 import { IN_APP, MODELS } from "./models.js";
 import { seal, unseal } from "./vault.js";
 
@@ -538,6 +538,7 @@ async function ask(question) {
   let wrong = "", priced = false, found, seen;
   try {
     if (about?.secret) throw new Error("This has the form of a private key, or of the number of a transaction. It was not sent anywhere. Never paste a private key into a website; whoever has it has the money. For a token or a wallet, use its address: 0x and 40 characters.");
+    if (barred(question)) throw new Error(BARRED);
     const { free, adult } = MODELS[where];
     if ((free || adult) && forbidden([...talk.turns.slice(-3).map(([q]) => q), question], adult)) throw new Error(REFUSED);
     if (about) {

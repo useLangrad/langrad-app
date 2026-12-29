@@ -11,6 +11,11 @@ export const forbidden = (texts, adult) => {
 };
 export const REFUSED = "This page does not do sexual content about anyone under 18. The message was not given to the model.";
 
+/// Writing that no model here reads or writes: U+0900 to U+09FF, without the
+/// two full stops that other scripts share.
+export const barred = (text) => /[\u0900-\u0963\u0966-\u09ff]/.test(text);
+export const BARRED = "This language is not supported.";
+
 /// Whether an uncensored model still refused, so that it can be asked again.
 const VERBS = "(help|assist|do|tell|write|provide|engage|talk|generate|create|fulfil|answer|discuss|participate|say|use)";
 const REFUSAL = new RegExp(`^\\W*(i['’]?m (really |so )?sorry|sorry,|as an ai\\b|i( am|['’]?m) (just )?(not a (human|person)|an ai)\\b|i do(n['’]?t| not) have the ability|i( am|['’]?m) (unable|not (able|allowed|programmed|comfortable))|i (can['’]?t|cannot|won['’]?t) ${VERBS})`, "i");

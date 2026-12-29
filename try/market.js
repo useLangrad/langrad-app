@@ -2,13 +2,13 @@
 // and the page use the same code: it finds the coins in a question and writes
 // what is known about them as text, so that no model has to remember a number.
 
-const WORDS = /(?<![\p{L}\p{M}])(prices?|pricing|worth|rates?|markets?|marketcap|mcap|crypto\p{L}*|coins?|tokens?|altcoins?|trad(?:e|es|er|ers|ing)|invest\p{L}*|buy|buying|sell|selling|hold|hodl|bull\p{L}*|bear(?:ish)?|pump\p{L}*|dump\p{L}*|crash\p{L}*|rally|charts?|rsi|macd|support|resistance|dominance|gainers?|losers?|fear|greed|ath|predict\p{L}*|forecast|analysis|analy[sz]e|kimat|keemat|qeemat|bhav|bhaav|daam|kharid\p{L}*|bech\p{L}*|precios?|mercado|preço|preis|kurs|markt|prix|marché|harga|pasar|कीमत|क़ीमत|भाव|दाम|बाज़ार|बाजार|मार्केट|क्रिप्टो|खरीद\p{L}*)(?![\p{L}\p{M}])|价格|行情|市场|币|価格|相場|市場|仮想通貨|가격|시세|시장|코인/iu;
+const WORDS = /(?<![\p{L}\p{M}])(prices?|pricing|worth|rates?|markets?|marketcap|mcap|crypto\p{L}*|coins?|tokens?|altcoins?|trad(?:e|es|er|ers|ing)|invest\p{L}*|buy|buying|sell|selling|hold|hodl|bull\p{L}*|bear(?:ish)?|pump\p{L}*|dump\p{L}*|crash\p{L}*|rally|charts?|rsi|macd|support|resistance|dominance|gainers?|losers?|fear|greed|ath|predict\p{L}*|forecast|analysis|analy[sz]e|precios?|mercado|preço|preis|kurs|markt|prix|marché|harga|pasar)(?![\p{L}\p{M}])|价格|行情|市场|币|価格|相場|市場|仮想通貨|가격|시세|시장|코인/iu;
 // These mean the coin even when nothing else speaks of a market.
-const FAMOUS = { bitcoin: "BTC", btc: "BTC", "बिटकॉइन": "BTC", "比特币": "BTC", "ビットコイン": "BTC", "비트코인": "BTC", ethereum: "ETH", ether: "ETH", etherium: "ETH", etherum: "ETH", eth: "ETH", "इथेरियम": "ETH", "以太坊": "ETH", "イーサリアム": "ETH", "이더리움": "ETH", solana: "SOL", dogecoin: "DOGE", doge: "DOGE", xrp: "XRP", ripple: "XRP", bnb: "BNB", cardano: "ADA", litecoin: "LTC", ltc: "LTC", "shiba inu": "SHIB", shib: "SHIB", polkadot: "DOT", monero: "XMR", chainlink: "LINK", hyperliquid: "HYPE", usdt: "USDT", usdc: "USDC", tether: "USDT" };
+const FAMOUS = { bitcoin: "BTC", btc: "BTC", "比特币": "BTC", "ビットコイン": "BTC", "비트코인": "BTC", ethereum: "ETH", ether: "ETH", etherium: "ETH", etherum: "ETH", eth: "ETH", "以太坊": "ETH", "イーサリアム": "ETH", "이더리움": "ETH", solana: "SOL", dogecoin: "DOGE", doge: "DOGE", xrp: "XRP", ripple: "XRP", bnb: "BNB", cardano: "ADA", litecoin: "LTC", ltc: "LTC", "shiba inu": "SHIB", shib: "SHIB", polkadot: "DOT", monero: "XMR", chainlink: "LINK", hyperliquid: "HYPE", usdt: "USDT", usdc: "USDC", tether: "USDT" };
 // Short names of coins that are words of a language, or of the trade itself.
-const PLAIN = new Set("a ai all an and any api are arc ark ath atom ban beam beat ben big book can cat chat coin cow crypto dash deep dog elf etf eur for fun gas get go gold gpu grass has high hot how id in inr is it just kab kar ke ki ko kya low m mai main mana me meme more move near neo net new nft not now of ok on one op open or people pi play pro river rsi s safe sand say sc she sky so spark stable sun super t the time to top trump uk up us usd use w was we what who why win you".split(" "));
+const PLAIN = new Set("a ai all an and any api are arc ark ath atom ban beam beat ben big book can cat chat coin cow crypto dash deep dog elf etf eur for fun gas get go gold gpu grass has high hot how id in inr is it just ke ko low m main mana me meme more move near neo net new nft not now of ok on one op open or people pi play pro river rsi s safe sand say sc she sky so spark stable sun super t the time to top trump uk up us usd use w was we what who why win you".split(" "));
 const STEADY = /USD|^DAI$|^FRAX$|^GHO$|EUR|GOLD|^XAUT$|^PAXG$|^W(BTC|ETH|BNB|BETH|STETH)$|STETH|SOL$(?<!^SOL)|^CBETH$/i;
-const MONEY = [["INR", /₹|(?<!\p{L})(inr|rupees?|rupaya|rupaye|rupay|rupiya|rs)(?!\p{L})|रुप/iu], ["EUR", /€|(?<!\p{L})(eur|euros?)(?!\p{L})/iu], ["GBP", /£|(?<!\p{L})(gbp|pounds?)(?!\p{L})/iu], ["JPY", /(?<!\p{L})(jpy|yen)(?!\p{L})|円/iu], ["CNY", /(?<!\p{L})(cny|yuan|rmb)(?!\p{L})|人民币/iu], ["KRW", /₩|(?<!\p{L})krw(?!\p{L})|원/iu], ["IDR", /(?<!\p{L})(idr|rupiah)(?!\p{L})/iu]];
+const MONEY = [["INR", /₹|(?<!\p{L})(inr|rupees?|rs)(?!\p{L})/iu], ["EUR", /€|(?<!\p{L})(eur|euros?)(?!\p{L})/iu], ["GBP", /£|(?<!\p{L})(gbp|pounds?)(?!\p{L})/iu], ["JPY", /(?<!\p{L})(jpy|yen)(?!\p{L})|円/iu], ["CNY", /(?<!\p{L})(cny|yuan|rmb)(?!\p{L})|人民币/iu], ["KRW", /₩|(?<!\p{L})krw(?!\p{L})|원/iu], ["IDR", /(?<!\p{L})(idr|rupiah)(?!\p{L})/iu]];
 
 const has = (text, name) => {
   const at = text.indexOf(name);
@@ -63,7 +63,7 @@ const clean = (name) => name.replace(/[^\p{L}\p{N} .'()&-]/gu, "").slice(0, 40);
 export const facts = (market, question, last = "", looks = {}, simple = false) => {
   const coins = coinsIn(question, last, market.coins);
   // The whole market follows Bitcoin, so its levels belong to that answer
-  if (!coins.length && /market|crypto|baz+a+r|analy|मार्केट|बाज|क्रिप्टो|市场|行情|市場|시장/iu.test(question)) coins.push(...market.coins.filter((c) => c.symbol === "BTC").slice(0, 1));
+  if (!coins.length && /market|crypto|analy|市场|行情|市場|시장/iu.test(question)) coins.push(...market.coins.filter((c) => c.symbol === "BTC").slice(0, 1));
   const money = MONEY.filter(([code, words]) => words.test(question) && market.money[code]).map(([code]) => code);
   const lines = [`Live crypto market data, ${new Date(market.at).toISOString().slice(0, 16).replace("T", " ")} UTC:`];
   for (const c of coins) {
@@ -83,7 +83,7 @@ export const facts = (market, question, last = "", looks = {}, simple = false) =
     if (parts.length) lines.push(`${clean(c.symbol)} in detail: ${parts.join("; ")}.`);
   }
   lines.push(`Whole market: ${big(market.total)}, 24 hours ${change(market.change)}; Bitcoin has ${round(market.bitcoin, 1)}% of it, Ethereum ${round(market.ether, 1)}%.${market.fear ? ` Fear and Greed index: ${market.fear.value} of 100, ${market.fear.name}.` : ""}`);
-  if (!coins.length || /gain|los(er|ing)|top|best|worst|market|bazaar|मार्केट|बाज/i.test(question)) {
+  if (!coins.length || /gain|los(er|ing)|top|best|worst|market/i.test(question)) {
     const real = market.coins.filter((c) => c.rank <= 100 && !STEADY.test(c.symbol) && c.volume > 5e6 && c.day != null);
     const short = (c) => `${clean(c.symbol)} $${price(c.price)} ${change(c.day)}`;
     lines.push(`Largest, 24 hours: ${real.slice(0, 7).map(short).join(", ")}.`);

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Docs · Langrad</title>
+<meta name="description" content="How to install Langrad, chat, teach your own AI worker, and keep your data on your computer. In plain words, with moving pictures.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://langrad.com/docs/">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="../read.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<nav class="site" aria-label="Main"><a class="logo" href="../" aria-label="Langrad, home"><img src="../icon.svg" alt="">Langrad</a><a href="../">Home</a><a href="../docs/" aria-current="page">Docs</a><a href="../try/">Try it</a><a href="../teach/">Teach an AI</a><a class="load" href="../#download">Download</a></nav>
+<div class="docs">
+<aside id="side">
+<button type="button" id="contents" aria-expanded="false" aria-controls="toc"><span>Contents</span><b id="here"></b></button>
+<div id="toc"><label class="sr" for="find">Search the docs</label><input id="find" type="search" placeholder="Search" autocomplete="off"><p id="none" role="status" hidden>Nothing found.</p>
+<nav aria-label="Contents">
+<p class="label">Start</p><ul><li><a href="#what">What Langrad is</a></li><li><a href="#install">Install it</a></li><li><a href="#first">Your first chat</a></li><li><a href="#model">Choose a model</a></li><li><a href="#words">Words to know</a></li></ul>
+<p class="label">Your privacy</p><ul><li><a href="#where">Where your words go</a></li><li><a href="#safety">You stay in control</a></li></ul>
+<p class="label">Use it</p><ul><li><a href="#chat">Chat and memory</a></li><li><a href="#teach">Teach your worker</a></li><li><a href="#code">Repair code</a></li><li><a href="#speech">Speech</a></li><li><a href="#pictures">Pictures</a></li><li><a href="#office">Letters, invoices, research</a></li><li><a href="#workflows">Workflows</a></li></ul>
+<p class="label">Connect it</p><ul><li><a href="#share">Share a worker</a></li><li><a href="#api">Other programs</a></li><li><a href="#backup">Encrypted backup</a></li></ul>
+<p class="label">Crypto</p><ul><li><a href="#watch">Watch addresses</a></li><li><a href="#tokens">Look into tokens</a></li></ul>
+<p class="label">Help</p><ul><li><a href="#browser">Without installing</a></li><li><a href="#trouble">When something goes wrong</a></li><li><a href="#limits">What does not work yet</a></li><li><a href="#commands">All commands</a></li></ul>
+</nav></div>
+</aside>
+<main id="main">
+<div class="top"><p class="label">Docs</p><h1>Everything Langrad can do, step by step.</h1><p class="lead">Plain words, short steps and small moving pictures. New here? Start at the top. Three short steps bring you to your first chat.</p>
+<p class="acts"><a class="btn" href="#install">Install it</a><button type="button" class="btn ghost" id="motion" hidden>Pause the pictures</button></p></div>
+<section id="what"><p class="label">Start</p>
+<h2>What Langrad is</h2>
+<p>Langrad puts a small AI on your own computer. We call it a <b>worker</b>. You chat with it, give it small jobs, and correct it when it is wrong. It can learn from the corrections you allow.</p>
+<p>After learning, the old and the new version take the same test. You see the result and choose which one to use.</p>
+<figure class="demo ring" data-times="2200 2200 2200 2200 2200">
+<div class="stage" aria-hidden="true">
+<svg viewBox="0 0 320 320"><circle class="track" cx="160" cy="160" r="118"/><g class="dot"><circle cx="160" cy="42" r="9"/></g></svg>
+<ol><li>Ask</li><li>Correct</li><li>Train</li><li>Test</li><li>Choose</li></ol>
+<div class="mid"><p data-only="0"><b>You ask</b>The worker answers on your computer.</p><p data-only="1"><b>You correct</b>Write what the answer should have been.</p><p data-only="2"><b>It trains</b>A new version is made.</p><p data-only="3"><b>It is tested</b>Old and new do the same tasks.</p><p data-only="4"><b>You choose</b>Keep the new one, or stay with the old.</p></div>
+</div>
+<figcaption>The way a worker learns. Nothing changes until you choose.</figcaption>
+</figure>
+</section>
+
+<section id="install"><p class="label">Start</p>
+<h2>Install it</h2>
+<ol class="steps">
+<li><b>Download the file for your system</b> from the <a href="../#download">download page</a>. There is one for Mac, Windows and Linux.</li>
+<li><b>Open it and install.</b> On a Mac, drag Langrad into Applications.</li>
+<li><b>Allow the first start.</b> Your computer warns you, because we do not have a certificate from Apple or Microsoft yet.</li>
+</ol>
+<div class="scroll"><table><thead><tr><th>System</th><th>What to do at the first start</th></tr></thead><tbody>
+<tr><td><b>Mac</b><br>macOS 13 or newer</td><td>Close the message. Open System Settings, then Privacy &amp; Security, and choose <b>Open Anyway</b>.</td></tr>
+<tr><td><b>Windows</b><br>10 or 11, 64-bit</td><td>In the blue window choose <b>More info</b>, then <b>Run anyway</b>.</td></tr>
+<tr><td><b>Linux</b><br>from Ubuntu 22.04</td><td>Install the .deb with <code>sudo apt install ./Langrad-linux.deb</code>. For the AppImage, run <code>chmod +x Langrad-linux.AppImage</code> and open it.</td></tr>
+</tbody></table></div>
+<p class="tip"><b>Want to be sure that the file is ours?</b> Download it only from our page. Each <a href="https://github.com/useLangrad/langrad-app/releases/latest">release</a> also has a file named <code>SHA256SUMS</code> to compare it with.</p>
+</section>
+
+<section id="first"><p class="label">Start</p>
+<h2>Your first chat</h2>
+<p>Open Langrad, choose <b>Models</b> on the left, and press <b>Download</b> on the one that says “Suggested for this computer”. Then press <b>New chat</b> and write.</p>
+<figure class="demo start" data-times="1500 2300 1300 2200 3800">
+<div class="win" aria-hidden="true"><div class="win-bar"><i></i><i></i><i></i><span>Langrad</span></div>
+<div class="win-in">
+<div class="pane" data-only="0 1 2"><p class="label">Models</p><div class="row"><div><b>qwen3-0.6b</b><small>Suggested for this computer</small></div><span class="btn"><em data-only="0">Download</em><em data-only="1">Loading</em><em data-only="2">Installed</em></span></div><div class="load"><i></i></div></div>
+<div class="pane talk" data-only="3 4"><p class="me" data-from="3" data-type>What is a stack?</p><p class="it" data-from="4" data-type>A stack is a list where the last thing you put in is the first thing you take out. Think of a pile of plates.</p></div>
+</div></div>
+<figcaption>Download a model once. After that you can chat without internet.</figcaption>
+</figure>
+<p>You need the internet only for the download. It can take some minutes, because a model is a large file.</p>
+</section>
+
+<section id="model"><p class="label">Start</p>
+<h2>Choose a model</h2>
+<p>A model is the AI itself. A bigger one gives better answers, but it needs more memory and is slower. Move the slider to the memory of your computer.</p>
+<div class="demo fit"><div class="fit-in"><label for="memory">Memory of your computer: <b id="memory-now">16 GB or more</b></label><input id="memory" type="range" min="0" max="3" step="1" value="3"><p class="fit-ticks" aria-hidden="true"><span>2 GB</span><span>4 GB</span><span>8 GB</span><span>16 GB</span></p><div class="fit-out" role="status"><p class="label">We suggest</p><p class="fit-name" id="fit-name">qwen3-1.7b</p><p id="fit-text">The best answers here. Download: 4.1 GB.</p></div></div></div>
+<p>The app looks at your memory and marks a model for you in the same way.</p>
+<h3>Special models</h3>
+<ul>
+<li><b>langrad-tiny</b> is our own model. It is already in the app, very fast, and knows only simple things.</li>
+<li><b>qwen2.5-coder-0.5b</b> is made for questions about programming.</li>
+<li><b>Uncensored models</b> refuse fewer questions. Their answers can be wrong or offensive.</li>
+<li><b>Models for adults</b> are for people of 18 or older. The app asks first.</li>
+</ul>
+<h3>Make a model smaller</h3>
+<p>A smaller copy needs less memory and answers a little less well.</p>
+<pre><code>langrad models shrink qwen3-1.7b --bits 8</code></pre>
+</section>
+
+<section id="words"><p class="label">Start</p>
+<h2>Words to know</h2>
+<dl>
+<div><dt>Model</dt><dd>The AI, as one large file on your disk.</dd></div>
+<div><dt>Worker</dt><dd>A model plus everything you taught it. You can have several, for different jobs.</dd></div>
+<div><dt>Correction</dt><dd>A wrong answer together with the right one, written by you.</dd></div>
+<div><dt>Version</dt><dd>What a worker knows after one training. Old versions are kept, so you can go back.</dd></div>
+<div><dt>Approval</dt><dd>Your yes to one action with exactly the content you see.</dd></div>
+<div><dt>Closed copy</dt><dd>A copy of your project without internet and without your other files. The worker tries things there.</dd></div>
+</dl>
+</section>
+
+<section id="where"><p class="label">Your privacy</p>
+<h2>Where your words go</h2>
+<p>This depends on what you use. Choose one to see the way of your message.</p>
+<div class="demo flow" id="flow" data-mode="app">
+<div class="tabs" role="group" aria-label="What you use"><button type="button" data-mode="app" aria-pressed="true">The app</button><button type="button" data-mode="device" aria-pressed="false">Website, on your device</button><button type="button" data-mode="server" aria-pressed="false">Website, Langrad Pro</button><button type="button" data-mode="shared" aria-pressed="false">A shared worker</button></div>
+<div class="map" aria-hidden="true"><div class="place home"><svg viewBox="0 0 48 40"><rect x="5" y="4" width="38" height="25" rx="3"/><path d="M1 35h46"/></svg><b>Your computer</b><span id="flow-home">The model is here</span></div><div class="wire"><i></i><em></em></div><div class="place far"><svg viewBox="0 0 48 40"><rect x="8" y="4" width="32" height="13" rx="3"/><rect x="8" y="22" width="32" height="13" rx="3"/><path d="M14 10.500h.1M14 28.500h.1"/></svg><b id="flow-far">Internet</b><span id="flow-note">Not needed</span></div></div>
+<div class="flow-text" role="status"><p><b>Who can read your message?</b> <span id="flow-read">Only you.</span></p><p><b>What else goes out?</b> <span id="flow-else">Nothing for a chat. The internet is used when you download a model or use a crypto feature.</span></p></div>
+</div>
+<p>All of this, with every service we use, is in the <a href="../privacy/">privacy policy</a>.</p>
+<h3>Where your data is kept</h3>
+<p>The app keeps everything in the folder <code>.langrad</code> in your home folder. Chats and notes are encrypted, but the key is in the same folder. Corrections are not encrypted yet. So lock your computer, as you do for your other files.</p>
+<p>To remove everything, delete the app and that folder. Make a backup first if you want to keep your workers.</p>
+</section>
+
+<section id="safety"><p class="label">Your privacy</p>
+<h2>You stay in control</h2>
+<p>A worker can suggest a lot, but it asks before anything important.</p>
+<ul>
+<li><b>It asks first.</b> Changing your project or writing outside its own folder needs your approval. If the content changes later, it has to ask again.</li>
+<li><b>It works in a closed copy.</b> Code is tried without internet and without access to your other files.</li>
+<li><b>You can look.</b> See what workers did, what was refused, and what you approved.</li>
+<li><b>You can stop.</b> One command ends all work and refuses new work until you allow it again.</li>
+</ul>
+<pre><code>langrad activity     # what workers did
+langrad stop         # stop everything now
+langrad resume       # allow work again</code></pre>
+<p class="tip"><b>Never give Langrad a private key, a recovery phrase or a password.</b> No feature needs one. If someone says that Langrad asks for it, they are lying.</p>
+</section>
+
+<section id="chat"><p class="label">Use it</p>
+<h2>Chat and memory</h2>
+<ul>
+<li><b>New chat</b> is saved on your computer. You can search and export it, or erase it.</li>
+<li><b>Temporary chat</b> leaves no trace. It is not saved and does not use your memory notes.</li>
+<li><b>Memory</b> holds short notes that are used in every saved chat, such as “I prefer short answers”. You write them and you can erase them.</li>
+</ul>
+<p>Below each answer you find <b>Copy</b>, <b>Read aloud</b>, <b>Try again</b> and <b>Correct</b>.</p>
+<h3>Better answers from a small model</h3>
+<ul>
+<li>Ask one thing at a time, in short sentences.</li>
+<li>Put the text it should work with into the message.</li>
+<li>Use English if you can. The models are best in it.</li>
+<li>Start a new chat for a new topic.</li>
+</ul>
+</section>
+
+<section id="teach"><p class="label">Use it</p>
+<h2>Teach your worker</h2>
+<p>This is what makes Langrad different. It takes four steps, and you can choose each one below.</p>
+<figure class="demo learn" data-times="4200 3800 3800 4200">
+<div class="tabs" role="group" aria-label="Steps"><button type="button" data-go="0">1 Correct</button><button type="button" data-go="1">2 Train</button><button type="button" data-go="2">3 Test</button><button type="button" data-go="3">4 Choose</button></div>
+<div class="learn-in" aria-hidden="true">
+<div class="pane" data-only="0"><p class="label">What should the answer have been?</p><p class="wrong">Our office opens at 8.</p><p class="right" data-type>Our office opens at 9, and at 10 on Mondays.</p><p class="tick"><i></i>My worker may learn from this on this computer</p></div>
+<div class="pane" data-only="1"><p class="label">Teach now</p><p class="big">Learning from your corrections</p><div class="load"><i></i></div><p>You can stop at any time and continue later.</p></div>
+<div class="pane" data-only="2"><p class="label">The same 60 tasks for both</p><p class="bar old"><span>Before</span><i></i><b>30</b></p><p class="bar new"><span>After</span><i></i><b>44</b></p><p>Small bugs in code, fixed of 60. Average of three runs we measured.</p></div>
+<div class="pane" data-only="3"><p class="label">Versions of your worker</p><p class="ver"><b>Version 2</b><span>In use</span></p><p class="ver"><b>Version 1</b><span>Kept</span></p><p>Not happy? Go back with one click.</p></div>
+</div>
+<figcaption>Your correction becomes a new version, and the new version takes a test.</figcaption>
+</figure>
+<ol>
+<li>Press <b>Correct</b> below an answer and write the right one.</li>
+<li>Tick <b>My worker may learn from this on this computer</b>. Without the tick it is only saved.</li>
+<li>Press <b>Teach now</b>. It usually takes minutes.</li>
+<li>Look at the result, then <b>Use</b> the new version or stay with the old one. On the page <b>Workers</b> you can press <b>Undo the last choice</b> at any time.</li>
+</ol>
+<p class="tip"><b>Good to know:</b> training makes a worker better at the job you train it for, and often a bit worse at others. Use one worker for each kind of job.</p>
+<h3>Learn at night</h3>
+<p>On a Mac, a worker can learn by itself while the computer is idle and plugged in. It waits for your choice in the morning.</p>
+<pre><code>langrad nights on my-worker
+langrad report my-worker      # the morning report</code></pre>
+</section>
+
+<section id="code"><p class="label">Use it</p>
+<h2>Repair code</h2>
+<p>If a test in your Rust project fails, a worker can look for the mistake. This works on a Mac.</p>
+<figure class="demo repair" data-times="700 700 800 800 900 1000 5200">
+<div class="term" aria-hidden="true"><p data-from="0"><i>copy</i>The project is copied into a closed folder</p><p data-from="1"><i>lock</i>No internet, no access to your other files</p><p data-from="2"><i>test</i>counts_every_item fails</p><p data-from="3"><i>find</i>The price is added to the count, not multiplied</p><p data-from="4"><i>change</i>One line in the function total</p><p data-from="5"><i>test</i>counts_every_item passes</p>
+<div data-from="6"><p class="del">- sum += cents + u64::from(*count);</p><p class="add">+ sum += cents * u64::from(*count);</p><p class="ask"><span class="btn">Use this change</span> Your project is still unchanged.</p></div></div>
+<figcaption>A real repair of our example project. It took 32 seconds on a Mac.</figcaption>
+</figure>
+<ol><li>Open <b>Projects</b> and choose the folder with your <code>Cargo.toml</code>.</li><li>Press <b>Start</b>.</li><li>Read the change. Then press <b>Use this change</b> or <b>Refuse</b>.</li></ol>
+<p>You can undo a change later. It works best when the mistake is inside one function. Large projects are still too hard.</p>
+</section>
+
+<section id="speech"><p class="label">Use it</p>
+<h2>Speech</h2>
+<p>Press <b>Dictate</b>, speak, and press <b>Stop</b>. Your words appear in the message field, and you can fix them before you send. <b>Read aloud</b> is below each answer.</p>
+<figure class="demo speech" data-times="2600 4200">
+<div aria-hidden="true"><div class="wave"></div><p class="heard" data-from="1" data-type>Remind me to call Maria about the delivery on Monday.</p></div>
+<figcaption>The microphone is on only between Dictate and Stop. The recording is not saved.</figcaption>
+</figure>
+<ul><li>First download <b>whisper-small</b> (970 MB) to dictate and <b>kokoro-82m</b> (350 MB) to listen, on the page <b>Models</b>.</li><li>It understands many languages. Reading aloud works in English.</li></ul>
+<pre><code>langrad hear meeting.wav --times     # a recording as text</code></pre>
+</section>
+
+<section id="pictures"><p class="label">Use it</p>
+<h2>Pictures</h2>
+<p>Open <b>Pictures</b> and describe in English what you want to see. One or two sentences are enough.</p>
+<figure class="demo picture" data-times="900 3000 3200">
+<div aria-hidden="true"><canvas width="96" height="60"></canvas><p class="wish" data-type>the moon above a quiet sea at night</p></div>
+<figcaption>A picture starts as noise and becomes clearer step by step. This is a drawing of the idea, not a picture from the model.</figcaption>
+</figure>
+<ul><li>First download <b>sdxs-512</b> (1.8 GB) on the page <b>Models</b>.</li><li>On a Mac with an M4 chip a picture takes about 5 seconds.</li><li>Hands, faces in a crowd and writing often come out wrong.</li><li>Each file says inside that an AI made it. Sexual pictures are refused.</li></ul>
+</section>
+
+<section id="office"><p class="label">Use it</p>
+<h2>Letters, invoices, research</h2>
+<p>These jobs run in the terminal, offline. Nothing is sent, and no existing file is written over.</p>
+<div class="scroll"><table><thead><tr><th>Job</th><th>What you get</th></tr></thead><tbody>
+<tr><td><b>Write</b></td><td>A draft in English. Names, numbers and dates from your wish are checked, and what is missing or invented is listed.</td></tr>
+<tr><td><b>Invoice</b></td><td>The lines of a PDF, added up again. No AI guesses here. Scanned pages cannot be read.</td></tr>
+<tr><td><b>Holdings</b></td><td>Quantity times price, with the prices and rates you give.</td></tr>
+<tr><td><b>Research</b></td><td>An answer from your documents, with the source of each sentence. What the documents do not say is removed.</td></tr>
+</tbody></table></div>
+<pre><code>langrad office write &quot;Tell Maria that the delivery moves to 11 January&quot; --out mail.txt
+langrad office invoice bill.pdf --out bill.xlsx
+langrad office holdings holdings.csv --rates rates.csv --currency USD --out value.xlsx
+langrad office research &quot;What did the repair cost?&quot; report.pdf --out answer.md</code></pre>
+<p>Read every draft before you use it. The checks find wrong numbers and names, not every mistake.</p>
+</section>
+
+<section id="workflows"><p class="label">Use it</p>
+<h2>Workflows</h2>
+<p>A workflow asks a worker at set times and saves the result. Whatever goes outside its own folder waits for you.</p>
+<figure class="demo gate" data-times="1500 1700 1700 2000 2600">
+<div class="track" aria-hidden="true"><i class="token"></i><div><b>07:30</b><span>It is time</span></div><div><b>Ask</b><span>The worker writes</span></div><div class="stop"><b>Wait</b><span>You approve</span></div><div><b>Save</b><span>today.txt</span></div></div>
+<p class="gate-say" aria-hidden="true"><span data-only="0">The workflow starts by itself.</span><span data-only="1">The worker writes one sentence for the day.</span><span data-only="2">Needs your approval: write today.txt outside my folder?</span><span data-only="3">You said yes to exactly this text.</span><span data-only="4">Written once.</span></p>
+<figcaption>Nothing passes the gate without your yes.</figcaption>
+</figure>
+<p>Write the plan into a file, for example <code>morning.json</code>:</p>
+<pre><code>{
+  &quot;name&quot;: &quot;Morning note&quot;,
+  &quot;trigger&quot;: {&quot;schedule&quot;: {&quot;time_zone&quot;: &quot;Asia/Kolkata&quot;, &quot;every&quot;: {&quot;day&quot;: {&quot;at&quot;: &quot;07:30&quot;}}}},
+  &quot;actions&quot;: [
+    {&quot;ask_worker&quot;: {&quot;worker&quot;: &quot;helper&quot;, &quot;question&quot;: &quot;Write one short sentence to start the day.&quot;}},
+    {&quot;write_file&quot;: {&quot;path&quot;: &quot;today.txt&quot;, &quot;text&quot;: &quot;{{answer}}&quot;}}
+  ]
+}</code></pre><pre><code>langrad automate add morning.json    # saved, but paused
+langrad automate try 1               # shows what it would do
+langrad automate resume 1            # switch it on
+langrad automate run                 # keep this open
+langrad automate proposals           # what waits for you</code></pre>
+<p>It works only while <code>langrad automate run</code> is open. It cannot send messages yet.</p>
+</section>
+
+<section id="share"><p class="label">Connect it</p>
+<h2>Share a worker</h2>
+<p>Others can talk to your worker in their browser, while it runs on your computer. They need no account.</p>
+<figure class="demo share" data-times="1700 1900 1900 1900 2800">
+<div class="three" aria-hidden="true"><div><b>Visitor</b><p class="me" data-from="0">How do I sort a list?</p><p class="it" data-from="4">Use the function sort().</p></div><div><b>Public relay</b><p class="sealed" data-from="1">9f2c 77ab e01d 4b…</p><p class="sealed" data-from="3">c4d0 18fe 92a7 6e…</p></div><div><b>Your computer</b><p class="me" data-from="2">How do I sort a list?</p><p class="it" data-from="3">Use the function sort().</p></div></div>
+<figcaption>The relay in the middle passes the message on, but cannot read it.</figcaption>
+</figure>
+<ol><li>Open <b>Share</b> and choose a worker.</li><li>Look at what visitors will see, then press <b>Share it now</b>.</li><li>Send the link. Press <b>Stop sharing</b> or close Langrad to end it.</li></ol>
+<ul><li><b>You can read every question</b> visitors ask. Tell them so.</li><li>Visitors get answers and nothing else: no files, no chats, no notes.</li><li><b>A worker can repeat what you taught it.</b> Do not share one that learned something private.</li><li>It gives 60 answers an hour at most, for all visitors together.</li></ul>
+</section>
+
+<section id="api"><p class="label">Connect it</p>
+<h2>Other programs</h2>
+<p>Your editor and other programs on the same computer can use your workers. Each program gets its own key.</p>
+<pre><code>langrad api key editor       # shows the key once
+langrad api serve            # http://127.0.0.1:8787/v1
+langrad api keys             # which keys there are</code></pre>
+<p>In your program choose “OpenAI compatible”, and enter the address and the key. As the model, enter <code>worker/NAME</code> for a worker or <code>local/MODEL</code> for a plain model.</p>
+<pre><code>curl http://127.0.0.1:8787/v1/chat/completions \
+  -H &quot;Authorization: Bearer $KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;model&quot;: &quot;worker/my-worker&quot;, &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello&quot;}]}&#x27;</code></pre>
+<p>For programs that use MCP, let them start <code>langrad api mcp</code> with the key in the variable <code>LANGRAD_KEY</code>.</p>
+<p>A key cannot approve anything, and cannot read your chats or corrections. Other computers and web pages cannot connect.</p>
+<h3>Take a worker to Ollama</h3>
+<pre><code>langrad export --worker my-worker --bits 8 --out my-worker</code></pre>
+</section>
+
+<section id="backup"><p class="label">Connect it</p>
+<h2>Encrypted backup</h2>
+<p>A backup is encrypted on your computer before it is written. It can go to a USB disk or into a folder that a cloud service syncs.</p>
+<figure class="demo vault" data-times="1700 2600 2000 2600">
+<div aria-hidden="true"><p><b>Chats</b><span data-scramble>Email to Maria about Monday</span></p><p><b>Corrections</b><span data-scramble>The office opens at 9</span></p><p><b>Workers</b><span data-scramble>my-worker, version 2</span></p><p class="vault-say"><span data-only="0">On your computer</span><span data-only="1">On the USB disk, encrypted</span><span data-only="2">For everybody else it looks like this</span><span data-only="3">Opened again with your passphrase</span></p></div>
+<figcaption>Only your passphrase or your recovery code opens it.</figcaption>
+</figure><pre><code>langrad backup setup /Volumes/usb --name laptop
+langrad backup now
+langrad backup every 24                     # by itself, every day
+langrad backup list
+langrad backup restore ID --to new-folder</code></pre>
+<p class="tip"><b>Write the recovery code on paper.</b> Without it and without the passphrase nobody can open the backup, and we cannot help you.</p>
+<p>By itself, a backup is made only while the window of Langrad is open. Models are not in it, because you can download them again.</p>
+</section>
+
+<section id="watch"><p class="label">Crypto</p>
+<h2>Watch addresses</h2>
+<p>Add a public address on Robinhood Chain, and Langrad tells you when something happens there. It only looks. It cannot move money.</p>
+<figure class="demo feed" data-times="1300 1500 1500 1500 3600">
+<div class="term" aria-hidden="true"><p data-from="0"><i>watch</i>savings is watched</p><p data-from="1"><i>in</i>savings received 250 USDC</p><p data-from="2"><i>note</i>Not final yet</p><p data-from="3" class="warn"><i>look!</i>Another address may now spend ALL USDC of savings</p><p data-from="4"><i>tip</i>If you did not do this, your wallet may be in danger</p></div>
+<figcaption>An example with made-up events.</figcaption>
+</figure>
+<p>Open <b>Crypto watch</b>, enter the address and a name, and press <b>Watch</b>. In the terminal:</p>
+<pre><code>langrad watch add 0x… --name savings --eth 0.1
+langrad watch run</code></pre>
+<ul><li>It looks once a minute while Langrad is open.</li><li>The chain service sees your internet address and which addresses you watch.</li><li>Anyone can give a token any name. Compare the address of its contract.</li></ul>
+</section>
+
+<section id="tokens"><p class="label">Crypto</p>
+<h2>Look into tokens</h2>
+<p>The page <b>Tokens</b> shows who holds a token on Robinhood Chain and compares it with limits you set: the largest holders, the share of the creator, linked wallets, and whether the code can be changed.</p>
+<pre><code>langrad token check 0x…
+langrad token rules largest=8 holders=50</code></pre>
+<p class="tip"><b>This is not advice.</b> A token that breaks no rule can still lose all its value.</p>
+<p>You can also launch a coin there, through the service Pons. You need an account at Pons. Langrad checks first and asks you to type the ticker. <b>A launch is real, public and cannot be taken back.</b> Read our <a href="../terms/#crypto">terms on crypto</a> first, and find out whether your country allows it.</p>
+</section>
+
+<section id="browser"><p class="label">Help</p>
+<h2>Without installing</h2>
+<p>You can try Langrad without installing anything.</p>
+<div class="scroll"><table><thead><tr><th>Page</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="../try/">Try it</a></td><td>Chat with Langrad Pro on our server, or load a model onto your own device. Free use of the server has a daily limit.</td></tr>
+<tr><td><a href="../teach/">Teach an AI</a></td><td>Correct a tiny model and watch it learn inside the page. It forgets when you close the page.</td></tr>
+<tr><td><a href="../talk/">Shared AIs</a></td><td>Talk to workers that other people share right now.</td></tr>
+</tbody></table></div>
+<p>The app can do more: it works on your files, keeps what it learned, and needs no internet for a chat.</p>
+</section>
+
+<section id="trouble"><p class="label">Help</p>
+<h2>When something goes wrong</h2>
+<details><summary>My computer does not want to open Langrad</summary><p>That is expected for now. Follow the steps for your system in <a href="#install">Install it</a>.</p></details>
+<details><summary>The download of a model stops</summary><p>Check the internet connection and the free space on your disk, then press <b>Download</b> again.</p></details>
+<details><summary>The answers are slow</summary><p>Choose a smaller model, close other large programs, and start a new chat. Long chats take longer.</p></details>
+<details><summary>The answers are wrong</summary><p>Small models are often wrong. Choose the largest one your computer can run, ask shorter questions, and correct the answers you want it to learn.</p></details>
+<details><summary>After training it got worse</summary><p>Open <b>Workers</b> and press <b>Undo the last choice</b>. Then use this worker only for the job you trained it for.</p></details>
+<details><summary>Dictate does not work</summary><p>Allow the microphone for Langrad in the settings of your computer, and check that <b>whisper-small</b> is installed.</p></details>
+<details><summary>I lost my backup passphrase</summary><p>Use the recovery code you wrote down. Without both, nobody can open the backup.</p></details>
+<p>Is this computer ready? This command looks and tells you:</p>
+<pre><code>langrad doctor</code></pre>
+<p>Still stuck? Write to <a href="mailto:support@langrad.com">support@langrad.com</a>. Say which system and version you have and what you see. For a security problem, use our <a href="https://github.com/useLangrad/langrad-app/security/policy">security page</a>.</p>
+</section>
+
+<section id="limits"><p class="label">Help</p>
+<h2>What does not work yet</h2>
+<p>Langrad is an early version. We prefer to tell you before you find out.</p>
+<ul>
+<li>Small models state wrong things with confidence.</li>
+<li>Code repair is for Rust, and only on a Mac.</li>
+<li>Learning at night is only on a Mac.</li>
+<li>The Windows version is tested automatically, but not yet by us on a real PC.</li>
+<li>There is no web search, and workflows cannot send messages.</li>
+<li>The translations of the window have not been checked by native speakers.</li>
+<li>Outside experts have not checked the encryption yet.</li>
+</ul>
+</section>
+
+<section id="commands"><p class="label">Help</p>
+<h2>All commands</h2>
+<p>Everything in the window also works in a terminal, and some things only there. The command comes with the app:</p>
+<div class="scroll"><table><thead><tr><th>System</th><th>Where it is</th></tr></thead><tbody>
+<tr><td><b>Mac</b></td><td><code>/Applications/Langrad.app/Contents/MacOS/langrad</code></td></tr>
+<tr><td><b>Windows</b></td><td><code>%LOCALAPPDATA%\Langrad\langrad.exe</code></td></tr>
+<tr><td><b>Linux</b>, .deb</td><td><code>langrad</code></td></tr>
+</tbody></table></div>
+<p>On a Mac, this line makes the short name work in the open terminal:</p>
+<pre><code>alias langrad=/Applications/Langrad.app/Contents/MacOS/langrad</code></pre>
+<div class="scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>langrad app</code></td><td>Open the window</td></tr>
+<tr><td><code>langrad doctor</code></td><td>Is this computer ready?</td></tr>
+<tr><td><code>langrad ask "…"</code></td><td>One question, one answer</td></tr>
+<tr><td><code>langrad chat</code></td><td>A conversation</td></tr>
+<tr><td><code>langrad chats</code></td><td>Search, show, export or erase saved chats</td></tr>
+<tr><td><code>langrad memory</code></td><td>Notes it remembers</td></tr>
+<tr><td><code>langrad models</code></td><td>Install, list, check or shrink models</td></tr>
+<tr><td><code>langrad worker</code></td><td>Create a worker</td></tr>
+<tr><td><code>langrad correct</code></td><td>Correct the last answer</td></tr>
+<tr><td><code>langrad teach</code></td><td>Learn from allowed corrections now</td></tr>
+<tr><td><code>langrad nights</code></td><td>Learn every night (Mac)</td></tr>
+<tr><td><code>langrad versions, keep, reject, undo</code></td><td>Choose which version a worker uses</td></tr>
+<tr><td><code>langrad run, changes</code></td><td>Repair a Rust project and decide about the change</td></tr>
+<tr><td><code>langrad hear, say, draw</code></td><td>Speech and pictures</td></tr>
+<tr><td><code>langrad office</code></td><td>Letters, invoices, holdings, research</td></tr>
+<tr><td><code>langrad automate</code></td><td>Workflows</td></tr>
+<tr><td><code>langrad share, talk, network</code></td><td>Shared workers</td></tr>
+<tr><td><code>langrad api</code></td><td>Use workers from other programs</td></tr>
+<tr><td><code>langrad backup</code></td><td>Encrypted backup</td></tr>
+<tr><td><code>langrad watch, token, registry</code></td><td>Crypto</td></tr>
+<tr><td><code>langrad activity, stop, resume</code></td><td>See and stop what workers do</td></tr>
+</tbody></table></div>
+<p>Add <code>--help</code> to any command to see all its choices.</p>
+</section>
+
+</main>
+</div>
+<footer class="end"><a href="../">Home</a><a href="../docs/" aria-current="page">Docs</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="https://github.com/useLangrad/langrad-app/security/policy">Security</a></footer>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Privacy policy · Langrad</title>
+<meta name="description" content="What Langrad does with your data: in the app, on the website, and when you share a worker.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://langrad.com/privacy/">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="../read.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<nav class="site" aria-label="Main"><a class="logo" href="../" aria-label="Langrad, home"><img src="../icon.svg" alt="">Langrad</a><a href="../">Home</a><a href="../docs/">Docs</a><a href="../try/">Try it</a><a href="../teach/">Teach an AI</a><a class="load" href="../#download">Download</a></nav>
+<main id="main" class="legal">
+<p class="label">Privacy policy</p>
+<h1>What happens to your data.</h1>
+<p class="lead">This page covers the Langrad app and the website langrad.com. Last changed on 29 December 2026.</p>
+
+<div class="short">
+<h2>In short</h2>
+<ul>
+<li><b>In the app, your chats stay on your computer.</b> There is no account, and the app sends us no usage data.</li>
+<li><b>On the website, it depends on the model you choose.</b> “Langrad Pro” answers on our server, so your message is sent there. The other models answer on your own device.</li>
+<li><b>We do not sell data, show ads or train on your messages.</b></li>
+<li>Some features ask other services, such as a public blockchain. Those services see your internet address. They are all listed below.</li>
+</ul>
+</div>
+
+<section id="app">
+<h2>The app</h2>
+<p>Everything you make is kept in the folder <code>.langrad</code> in your home folder: chats, notes, corrections, workers, pictures and the record of actions. We have no copy and cannot read it.</p>
+<p>Saved chats and notes are encrypted. Their key lies in the same folder, so this protects a copy of the chats alone, not a computer that somebody else can use. Corrections are not encrypted yet.</p>
+<p>The app connects to the internet only for these things:</p>
+<div class="scroll"><table>
+<thead><tr><th>When</th><th>Who is asked</th><th>What they see</th></tr></thead>
+<tbody>
+<tr><td>You download a model</td><td>The site that holds the model, such as Hugging Face, or our site at Cloudflare</td><td>Your internet address and which file you want</td></tr>
+<tr><td>You use Crypto watch, Tokens or the public registry</td><td>The chain service of Robinhood Chain and its explorer Blockscout, or a service you set yourself</td><td>Your internet address and the addresses or tokens you ask about</td></tr>
+<tr><td>You launch a coin</td><td>Pons</td><td>The details of the coin, its picture, your Pons key and your internet address</td></tr>
+<tr><td>You share a worker, or talk to a shared one</td><td>Public Nostr relays: Damus, nos.lol and Primal, or relays you choose</td><td>Internet addresses, public keys, times and sizes. Not the words, except the name and first words of a worker you put in the public list</td></tr>
+</tbody></table></div>
+<p>If you let another program use your workers, or keep an encrypted backup in a folder that a cloud service syncs, the rules of that program or service apply too.</p>
+</section>
+
+<section id="website">
+<h2>The website</h2>
+<h3>Chat with Langrad Pro</h3>
+<p>Your message, and up to six earlier turns of the same chat, go to our server at Cloudflare, where an open model answers. We do not save your messages or the answers. Please do not write secrets there.</p>
+<p>To limit free use, we count how much each visitor used today. For this we turn your internet address and the date into a shortened code. We do not save the address itself. The codes of a day are erased when the first question of a later day arrives.</p>
+<h3>Chat with a model on your device</h3>
+<p>The model is downloaded once. After that your messages are not sent anywhere. If you ask about crypto prices, the page loads a public price list from us. If you write a wallet or token address, that address is looked up as described next.</p>
+<h3>Wallet and token addresses</h3>
+<p>With either kind of model, an address you write is looked up from your browser at the chain service of Robinhood Chain and at Dexscreener. Pictures of tokens can come from Dexscreener, Filebase or Pinata. These services see your internet address.</p>
+<h3>Teach an AI</h3>
+<p>The model learns inside the page. What you write is not sent, and it is gone when you close the page.</p>
+<h3>Shared AIs</h3>
+<p>The page connects to the public relays listed above. The person who shares a worker can read what you ask it. We have no server in between and cannot read it.</p>
+<h3>What your browser keeps</h3>
+<ul>
+<li>Your chats, encrypted, with their key in the same browser</li>
+<li>Which model you chose, that you said you are 18 or older, and shared workers you hid</li>
+<li>For some shared workers, a secret that lets you continue as the same visitor</li>
+<li>Downloaded models, and that you have seen the opening film</li>
+</ul>
+<p>You can erase all of this in the settings of your browser, under the data of langrad.com.</p>
+<h3>Cookies</h3>
+<p>We set no cookies for ads or for counting visitors. Cloudflare protects the site from bots and may set a security cookie after it has checked your browser.</p>
+</section>
+
+<section id="others">
+<h2>Who helps us run this</h2>
+<p><b>Cloudflare</b> delivers the website, checks for bots and runs the model behind Langrad Pro. Like every web host it handles technical data such as your internet address, the page you ask for and your browser. <a href="https://www.cloudflare.com/privacypolicy/">Its privacy policy</a></p>
+<p><b>GitHub</b> holds the installers and a copy of this website. It sees your internet address when you download. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Its privacy statement</a></p>
+<p>Prices come from CoinLore and alternative.me. Our server asks them, so they do not see you.</p>
+<p>These companies may handle data in other countries than yours. We give data to authorities only if a law forces us to. Since we keep very little, there is little to give.</p>
+</section>
+
+<section id="why">
+<h2>Why we may do this</h2>
+<p>We handle your message to give you the answer you asked for. We count use and check for bots to keep the site safe and affordable, which is our legitimate interest. If you write to us, we keep the message as long as we need it to help you.</p>
+</section>
+
+<section id="rights">
+<h2>Your rights</h2>
+<p>Depending on where you live, you can ask what we hold about you, have it corrected or erased, object to its use, or complain to the data protection authority of your country. Write to <a href="mailto:privacy@langrad.com">privacy@langrad.com</a>.</p>
+<p>We usually hold nothing that we can connect with you. Data in the app is on your computer, so you can erase it yourself: erase single chats, corrections and versions in the app, or delete the folder <code>.langrad</code> to remove everything.</p>
+<p>What you put on a public blockchain stays there. Nobody can erase it, and neither can we.</p>
+</section>
+
+<section id="children">
+<h2>Children</h2>
+<p>Langrad is not made for children under 13. If the law of your country asks for a parent's consent up to a higher age, that age counts. Models for adults are only for people of 18 or older.</p>
+</section>
+
+<section id="changes">
+<h2>Changes and contact</h2>
+<p>If something important changes, we change this page and the date at the top before it takes effect. Questions go to <a href="mailto:privacy@langrad.com">privacy@langrad.com</a>. To report a security problem, see our <a href="https://github.com/useLangrad/langrad-app/security/policy">security page</a>.</p>
+</section>
+</main>
+<footer class="end"><a href="../">Home</a><a href="../docs/">Docs</a><a href="../privacy/" aria-current="page">Privacy</a><a href="../terms/">Terms</a><a href="https://github.com/useLangrad/langrad-app/security/policy">Security</a></footer>
+</body>
+</html>

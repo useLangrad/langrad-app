@@ -42,6 +42,7 @@ svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; s
 #app { position: relative; display: grid; gap: 3px; margin-top: 12px; padding: 14px 44px 14px 16px; border: 1px solid var(--line); border-radius: 16px; text-decoration: none; background: linear-gradient(160deg, #1b1b1a, #0c0c0c 75%); box-shadow: var(--shine); transition: border-color .25s; }
 #app:hover { border-color: var(--soft); } #app strong { font-weight: 550; font-size: .90625rem; } #app span { color: var(--soft); font-size: .78125rem; line-height: 1.45; }
 #app svg { position: absolute; inset: 14px 14px auto auto; }
+.rules { display: flex; gap: 14px; margin: 10px 16px 0; font-size: .8125rem; } .rules a { color: var(--soft); text-decoration: none; padding: 4px 0; } .rules a:hover { color: var(--ink); }
 
 main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 108px); }
 header { position: relative; z-index: 2; display: flex; align-items: center; gap: 6px; min-height: 62px; padding: 8px 18px; border-bottom: 1px solid var(--line); }

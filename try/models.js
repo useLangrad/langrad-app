@@ -31,6 +31,6 @@ export const MODELS = {
 /// What a browser cannot run yet, and the app can.
 export const IN_APP = [
   ["Whisper small", "Turns speech into text."],
-  ["Kokoro 82M", "Reads answers aloud, in English and Hindi."],
+  ["Kokoro 82M", "Reads answers aloud, in English."],
   ["SDXS-512", "Makes pictures from a short description."],
 ];

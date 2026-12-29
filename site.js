@@ -35,7 +35,12 @@ addEventListener("scroll", line, { passive: true }); line();
 
 // Headings: one span for each word
 for (const h of all("h2")) {
-  h.innerHTML = h.textContent.split(" ").map((w, i) => `<span class="word" style="--i:${i}">${w}</span>`).join(" ");
+  const words = h.textContent.split(" ").map((w, i) => {
+    const e = Object.assign(document.createElement("span"), { className: "word", textContent: w });
+    e.style.setProperty("--i", i);
+    return e;
+  });
+  h.replaceChildren(...words.flatMap((e, i) => i ? [" ", e] : [e]));
 }
 all("#log li, .stack article").forEach(e => e.style.setProperty("--i", [...e.parentNode.children].indexOf(e)));
 all(".bento .rise, .systems .rise").forEach(e => e.style.setProperty("--i", [...e.parentNode.children].indexOf(e) % 3));

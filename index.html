@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The digest is that of the small script below. Change both together. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Kffq3gPP0j2B8omRml0NtED0xhoyR3rs02boAgz+7Ik='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Langrad: language models that learn, on your own computer</title>
 <meta name="description" content="AI workers you own. They run on your computer, learn from your corrections, and show whether they got better. For Mac, Windows and Linux.">
 <meta name="theme-color" content="#000000">
@@ -41,7 +43,7 @@ try {
 <header id="top">
   <a class="brand" href="#main"><svg aria-hidden="true"><use href="#logo"/></svg>Langrad</a>
   <nav id="menu" aria-label="Main">
-    <a href="#work">What it does</a><a href="#results">Results</a><a href="#models">Models</a><a href="#questions">Questions</a><a href="try/">Try it</a><a href="teach/">Teach an AI</a><a href="talk/">Shared AIs</a>
+    <a href="#work">What it does</a><a href="#models">Models</a><a href="docs/">Docs</a><a href="try/">Try it</a><a href="teach/">Teach an AI</a><a href="talk/">Shared AIs</a>
   </nav>
   <a class="pill" href="#download">Download</a>
   <button id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
@@ -159,19 +161,6 @@ try {
   </div>
 </section>
 
-<section id="results">
-  <div class="head">
-    <div><p class="label">What we measured</p><h2>We publish the bad results too.</h2></div>
-    <p>The rules are written down before each test. Qwen3 1.7B, trained three times. Bars show the untrained model and the average after training.</p>
-  </div>
-  <div class="ledger">
-    <article class="rise"><h3>Small Rust bugs it had never seen</h3><div class="bars"><p style="--v:.5"><i></i><span>Before</span><b>30 of 60</b></p><p style="--v:.733" class="new"><i></i><span>After</span><b>41, 45, 46</b></p></div><p class="verdict">Better</p></article>
-    <article class="rise"><h3>General questions</h3><div class="bars"><p style="--v:.91"><i></i><span>Before</span><b>91 of 100</b></p><p style="--v:.837" class="new"><i></i><span>After</span><b>87, 81, 83</b></p></div><p class="verdict">Worse</p></article>
-    <article class="rise"><h3>Real bugs from open source projects</h3><div class="bars"><p style="--v:0"><i></i><span>Before</span><b>0 of 56</b></p><p style="--v:.036" class="new"><i></i><span>After</span><b>2, 2, 2</b></p></div><p class="verdict">Not passed</p></article>
-  </div>
-  <p class="note">Training makes a worker better at the job it was trained for and a bit worse at others. Part of the first gain is the form of the answers: scored less strictly, the untrained model fixes 33, and one of the three runs misses our rule. Large real projects are still too hard.</p>
-</section>
-
 <section id="models">
   <div class="head">
     <div><p class="label">Choose a model</p><h2>Start small. Change it any time.</h2></div>
@@ -231,7 +220,7 @@ try {
   <div class="foot">
     <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Langrad</a>
     <p>AI workers you own, that learn and prove it.</p>
-    <nav aria-label="Footer"><a href="#learning">Learning</a><a href="#work">What it does</a><a href="#results">Results</a><a href="#models">Models</a><a href="#download">Download</a><a href="try/">Try it here</a><a href="teach/">Teach it here</a><a href="talk/">Shared AIs</a><a href="https://github.com/useLangrad/langrad-app/releases">All versions</a></nav>
+    <nav aria-label="Footer"><a href="#learning">Learning</a><a href="#work">What it does</a><a href="#models">Models</a><a href="#download">Download</a><a href="try/">Try it here</a><a href="teach/">Teach it here</a><a href="talk/">Shared AIs</a><a href="https://github.com/useLangrad/langrad-app/releases">All versions</a><a href="#questions">Questions</a><a href="docs/">Docs</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="https://github.com/useLangrad/langrad-app/security/policy">Security</a></nav>
   </div>
   <p class="giant" aria-hidden="true">Langrad</p>
 </footer>
