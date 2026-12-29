@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Langrad in the browser</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header><img src="icon.svg" alt=""><h1>Langrad</h1><p id="state" role="status">Starting</p></header>
+<main id="talk" aria-live="polite">
+<p class="about">Langrad Tiny, Langrad's own very small model (5 million weights), runs inside this page. Nothing you write leaves this device. It was taught simple facts, capitals, sums, a few crypto basics and short Rust fixes, and gets some of these wrong too. It cannot see live prices or the news, and other questions get wrong or meaningless answers. For more, <a href="../">get the app</a>.</p>
+</main>
+<form id="form">
+<textarea id="question" rows="2" aria-label="Your question" placeholder="Ask something"></textarea>
+<button id="go" disabled>Send</button>
+</form>
+<script src="page.js"></script>
+</body>
+</html>
