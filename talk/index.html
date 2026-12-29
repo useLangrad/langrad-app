@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; connect-src 'self' wss:; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Talk to a shared AI · Langrad</title>
+<meta name="description" content="AI workers that people share from their own computers. Open a link and ask.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<nav class="site" aria-label="Main"><a class="logo" href="../" aria-label="Langrad, home"><img src="icon.svg" alt="">Langrad</a><a href="../">Home</a><a href="../try/">Try it</a><a href="../teach/">Teach an AI</a><a href="../talk/" aria-current="page">Shared AIs</a><a class="load" href="../#download">Download</a></nav>
+<header><p id="state" role="status">Starting</p></header>
+
+<main id="list" hidden>
+<h1>AIs people <span>share.</span></h1>
+<p class="lead">Each one runs on somebody's own computer and is here only while that computer is on.</p>
+<ul id="all"></ul>
+<p id="none" hidden>Nobody shares one with everybody right now.</p>
+<p class="note end">Strangers write these names and answers, and Langrad does not check them. Whoever shares an AI can read what you ask it. To share your own, <a href="../#download">install Langrad</a> and run <code>langrad share WORKER --public</code>.</p>
+</main>
+
+<main id="visit" hidden>
+<div id="who"><h1 id="name"></h1><p id="about" class="note"></p><p id="terms" class="terms" hidden></p><p id="trust" class="note" hidden>You deal with a stranger here. Langrad takes no part in it and cannot give anything back.</p></div>
+<div id="talk" aria-live="polite"></div>
+<form id="form">
+<label class="hide" for="question">Your question</label>
+<textarea id="question" rows="1" maxlength="1000" placeholder="Ask something" disabled></textarea>
+<button id="go" disabled>Send</button>
+</form>
+<p class="note">Sealed on the way, but whoever shares this AI can read what you write. Its answers can be wrong. <a href="./" id="others">Other shared AIs</a></p>
+</main>
+<script src="page.js"></script>
+</body>
+</html>

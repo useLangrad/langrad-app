@@ -1,0 +1,15 @@
+/* The bar at the top of the pages try, teach and talk. */
+.site { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 18px; background: rgb(0 0 0 / .82); backdrop-filter: blur(18px); border-bottom: 1px solid rgb(255 255 255 / .11); font: 450 .90625rem/1.3 Geist, system-ui, sans-serif; }
+.site a { flex: none; padding: 7px 13px; border-radius: 99px; color: #a6a6a4; text-decoration: none; transition: color .2s, background .2s; }
+.site a:hover { color: #fff; }
+.site a[aria-current] { color: #fff; background: #232322; }
+.site .logo { display: flex; align-items: center; gap: 9px; margin-inline-end: auto; padding: 0 6px 0 0; color: #fff; font-weight: 600; font-size: 1.125rem; letter-spacing: -.035em; }
+.site .logo img { width: 26px; height: 26px; }
+.site .load { margin-inline-start: 6px; background: #fff; color: #000; font-weight: 500; } .site .load:hover { background: #cfcfcc; color: #000; }
+/* On a phone the links take a row of their own, all of them in sight. */
+@media (max-width: 47.5em) {
+  .site { flex-wrap: wrap; height: auto; gap: 0; padding: 8px 10px; }
+  .site .logo { padding-inline-start: 4px; } .site .load { order: 1; padding: 6px 13px; }
+  .site .logo ~ a:not(.load) { order: 2; flex: 1 0 auto; margin-top: 6px; padding: 7px 6px; text-align: center; font-size: .84375rem; }
+  .site::after { content: ""; order: 1; flex-basis: 100%; }
+}

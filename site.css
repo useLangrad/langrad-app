@@ -38,7 +38,7 @@ code { font-size: .88em; background: rgb(255 255 255 / .09); border-radius: 5px;
 header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 2rem; padding: .95rem var(--side); background: rgb(0 0 0 / .72); backdrop-filter: blur(18px); border-bottom: 1px solid transparent; transition: border-color .3s; }
 header.down { border-color: var(--line); }
 .brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 600; font-size: 1.2rem; letter-spacing: -.035em; } .brand svg { width: 19px; height: 26px; }
-#menu { margin-left: auto; display: flex; gap: 2rem; } #menu a, .foot a { color: var(--soft); font-size: .94rem; transition: color .25s; } #menu a:hover, .foot nav a:hover { color: #fff; }
+#menu { margin-left: auto; display: flex; gap: clamp(1rem, 1.9vw, 2rem); white-space: nowrap; } #menu a, .foot a { color: var(--soft); font-size: .94rem; transition: color .25s; } #menu a:hover, .foot nav a:hover { color: #fff; }
 #burger { display: none; }
 
 .hero { position: relative; margin: 0 max(12px, calc(var(--side) - 28px)); min-height: min(calc(100svh - 104px), 860px); padding: clamp(1.4rem, 4vw, 3.4rem); border-radius: 30px; border: 1px solid var(--line); overflow: hidden; display: grid; grid-template: auto 1fr auto / 1.45fr 1fr; gap: 1.5rem 3rem; isolation: isolate; background: #111 url(img/person.webp) 60% 0 / cover; }
