@@ -8,7 +8,7 @@ const line = (look, text) => {
   p.className = look;
   p.textContent = text;
   $("talk").append(p);
-  $("talk").scrollTop = $("talk").scrollHeight;
+  $("scroll").scrollTop = $("scroll").scrollHeight;
   return p;
 };
 
@@ -23,16 +23,16 @@ worker.onmessage = ({ data: m }) => {
   if (m.percent !== undefined) $("state").textContent = `Loading the model: ${m.percent}% of ${Math.round(m.bytes / 1e6)} MB`;
   if (m.ready) {
     $("state").textContent = "Ready, on this device";
-    $("go").disabled = false;
+    for (const b of document.querySelectorAll("button")) b.disabled = false;
     $("question").focus();
   }
   if (m.text) {
     now.p.textContent += m.text;
-    $("talk").scrollTop = $("talk").scrollHeight;
+    $("scroll").scrollTop = $("scroll").scrollHeight;
   }
   if (m.done) {
     turns.push([now.question, now.p.textContent]);
-    $("state").textContent = `Ready · ${m.speed.toFixed(0)} words or parts of words a second`;
+    $("state").textContent = `Ready · ${m.speed.toFixed(0)} word pieces a second`;
     working(false);
   }
   if (m.error) {
@@ -47,6 +47,7 @@ $("form").onsubmit = (e) => {
   const question = $("question").value.trim();
   if (!question || $("go").disabled) return;
   $("question").value = "";
+  $("begin").hidden = true;
   line("you", question);
   now = { question, p: line("it", "") };
   $("state").textContent = "Reading the question";
@@ -58,4 +59,8 @@ $("question").onkeydown = (e) => {
     e.preventDefault();
     if (!busy) $("form").requestSubmit();
   }
+};
+for (const idea of $("ideas").children) idea.onclick = () => {
+  $("question").value = idea.textContent;
+  $("form").requestSubmit();
 };

@@ -3,19 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Langrad in the browser</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Try Langrad in the browser</title>
+<meta name="description" content="A very small AI that runs inside this page. Nothing you write leaves your device.">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
-<header><img src="icon.svg" alt=""><h1>Langrad</h1><p id="state" role="status">Starting</p></header>
-<main id="talk" aria-live="polite">
-<p class="about">Langrad Tiny, Langrad's own very small model (5 million weights), runs inside this page. Nothing you write leaves this device. It was taught simple facts, capitals, sums, a few crypto basics and short Rust fixes, and gets some of these wrong too. It cannot see live prices or the news, and other questions get wrong or meaningless answers. For more, <a href="../">get the app</a>.</p>
+<header><a href="../"><img src="icon.svg" alt="">Langrad</a><p id="state" role="status">Starting</p></header>
+<main id="scroll">
+<section id="begin">
+<h1>A tiny AI, <span>inside this page.</span></h1>
+<p class="lead">Langrad Tiny is our own model. It runs on your device, and nothing you write leaves it.</p>
+<div id="ideas" role="group" aria-label="Questions to try">
+<button type="button" disabled>What is the capital of Japan?</button>
+<button type="button" disabled>What is 48 + 37?</button>
+<button type="button" disabled>What is a crypto wallet?</button>
+<button type="button" disabled>What is Bitcoin mining?</button>
+</div>
+<p class="note">It has only 5 million weights. It knows simple facts, capitals, sums, some crypto basics and short Rust fixes, and gets some of these wrong. It cannot see prices or news, and anything else gets a wrong or meaningless answer.</p>
+</section>
+<div id="talk" role="log"></div>
 </main>
 <form id="form">
-<textarea id="question" rows="2" aria-label="Your question" placeholder="Ask something"></textarea>
+<div id="box">
+<textarea id="question" rows="1" aria-label="Your question" placeholder="Ask something"></textarea>
 <button id="go" disabled>Send</button>
+</div>
+<p class="note">Very small, so often wrong. For bigger models, <a href="../#download">get the app</a>.</p>
 </form>
 <script src="page.js"></script>
 </body>
