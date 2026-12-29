@@ -1,5 +1,7 @@
 "use strict";
 const $ = (what, from = document) => from.querySelector(what), all = (what, from = document) => [...from.querySelectorAll(what)];
+const root = document.documentElement.classList;
+if (!window.trailerOver) root.remove("trailer");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Where the files are. The names stay the same in every release.
@@ -10,7 +12,7 @@ for (const a of all("[data-file]")) a.href = files + a.dataset.file;
 const about = navigator.userAgent;
 const phone = /Android|iPhone|iPad|iPod/.test(about) || (/Macintosh/.test(about) && navigator.maxTouchPoints > 1);
 const mine = phone ? "" : /Windows/.test(about) ? "windows" : /Macintosh/.test(about) ? "mac" : /Linux|X11/.test(about) ? "linux" : "";
-$("#phone").hidden = !phone;
+$("#phone").hidden = !phone; root.toggle("phone", phone);
 if (mine) {
   const card = $("#" + mine), get = $(".get", card);
   card.classList.add("mine");
@@ -22,10 +24,12 @@ if (mine) {
 
 // Menu on small screens
 const burger = $("#burger"), menu = $("#menu");
-const show = open => { menu.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+const show = open => { root.toggle("menu", open); menu.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
 burger.onclick = () => show(!menu.classList.contains("open"));
 menu.onclick = e => { if (e.target.closest("a")) show(false); };
 addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { show(false); burger.focus(); } });
+all("#menu a").forEach((a, i) => a.style.setProperty("--i", i));
+matchMedia("(max-width: 900px)").addEventListener("change", () => show(false));
 const line = () => $("header").classList.toggle("down", scrollY > 20);
 addEventListener("scroll", line, { passive: true }); line();
 
@@ -35,6 +39,38 @@ for (const h of all("h2")) {
 }
 all("#log li, .stack article").forEach(e => e.style.setProperty("--i", [...e.parentNode.children].indexOf(e)));
 all(".bento .rise, .systems .rise").forEach(e => e.style.setProperty("--i", [...e.parentNode.children].indexOf(e) % 3));
+
+// The wheel moves the page with some weight. Fingers and keys keep the way of
+// their own system, and so does everyone who wants no motion.
+if (!still) {
+  let goal = 0, now = 0, before = 0, moving = 0;
+  const step = time => {
+    const passed = Math.min(.05, (time - before) / 1000); before = time;
+    now += (goal - now) * (1 - Math.exp(-passed * 9));
+    if (Math.abs(goal - now) < .4) { now = goal; moving = 0; } else moving = requestAnimationFrame(step);
+    scrollTo({ top: now, behavior: "instant" });
+  };
+  const stop = () => { cancelAnimationFrame(moving); moving = 0; };
+  const go = to => {
+    goal = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, to));
+    if (!moving) { now = scrollY; before = performance.now(); moving = requestAnimationFrame(step); }
+  };
+  addEventListener("wheel", e => {
+    if (e.defaultPrevented || e.ctrlKey || e.shiftKey || root.contains("menu") || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    go((moving ? goal : scrollY) + e.deltaY * (e.deltaMode === 1 ? 36 : e.deltaMode === 2 ? innerHeight : 1));
+  }, { passive: false });
+  for (const kind of ["pointerdown", "keydown", "touchstart"]) addEventListener(kind, stop, { passive: true });
+
+  // Large buttons lean towards the pointer, cards are lit where it is
+  if (matchMedia("(hover: hover)").matches) {
+    for (const b of all(".big")) {
+      b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .16}px ${(e.clientY - r.top - r.height / 2) * .28}px`; });
+      b.addEventListener("pointerleave", () => { b.style.translate = ""; });
+    }
+    for (const c of all(".bento article, .systems li")) c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); });
+  }
+}
 
 function count(e) {
   const to = +e.dataset.count, start = performance.now();
@@ -47,7 +83,8 @@ const seen = new IntersectionObserver(list => {
     if (target.dataset.count && !still) count(target);
   }
 }, { rootMargin: "0px 0px -12% 0px" });
-all("h2, .rise, [data-count]").forEach(e => seen.observe(e));
+// Nothing on the page starts to move while the trailer still covers it
+(window.trailerOver || Promise.resolve()).then(() => all("h2, .rise, [data-count]").forEach(e => seen.observe(e)));
 
 // The repair and the approval can be tried
 const answer = (state, text) => { $("#runstate").textContent = state; $("#ask").textContent = text; };
@@ -104,9 +141,10 @@ void main(){
   float warp=noise(px*vec2(.031,.0045))*.45+noise(px*vec2(.0073,.0083)+time*.05)*(.25+1.4*bend)
     +sin(px.y/19.+px.x/160.+noise(px*.004)*3.+time*.35)*(.06+.34*bend+near*.5);
   float rib=px.x/13.+warp, u=fract(rib)*2.-1.;
-  vec2 to=px+vec2((u*15.+u*u*u*14.)*(1.+near*2.2)+noise(px*.05)*4.,noise(px*.06)*5.);
+  bool tall=whole.y>whole.x; if(tall) px.y+=whole.y*.02;                       // on a phone the head is above the words
+  vec2 to=px+vec2((u*15.+u*u*u*14.)*(1.+near*2.2)+noise(px*.05)*4.,noise(px*.06)*5.)*(tall?.5:1.);
   to.x+=sin(time*.22)*10.+(mouse.x-whole.x*.5)*.018*force;
-  float wide=max(whole.x/16.,whole.y/9.); vec2 full=vec2(16,9)*wide;           // like "cover"
+  float wide=max(whole.x/16.,whole.y/9.)*(tall?.76:1.); vec2 full=vec2(16,9)*wide;           // like "cover"
   vec2 uv=clamp((to-vec2((whole.x-full.x)*.62,0.))/full,.002,.998);
   float c=texture2D(pic,uv).r, ridge=cos(rib*6.28318);
   c*=1.+.14*ridge+near*.35;
@@ -125,6 +163,7 @@ void main(){
   function draw(now) {
     waiting = 0;
     if (!ready || !visible) return;
+    if (root.contains("trailer") && !root.contains("opening")) return next();
     x += (tx - x) * .07; y += (ty - y) * .07; force += (wanted - force) * .05;
     gl.uniform2f(places.size, canvas.width, canvas.height); gl.uniform2f(places.mouse, x, y);
     gl.uniform1f(places.time, still ? 0 : now / 1000 % 3600); gl.uniform1f(places.force, force); gl.uniform1f(places.ratio, ratio);

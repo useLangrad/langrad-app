@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' https://langrad-models.accuard.workers.dev https://rpc.mainnet.chain.robinhood.com https://api.dexscreener.com; img-src 'self' https://ipfs.filebase.io https://gateway.pinata.cloud https://cdn.dexscreener.com; base-uri 'none'; form-action 'none'">
 <title>Langrad in your browser</title>
-<meta name="description" content="Chat with an open AI model in your browser: on our server at once, or on your own device after one download.">
+<meta name="description" content="Chat with open AI models in your browser: one on our server, or one of ten, some of them uncensored, on your own device after one download.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="../nav.css">
@@ -35,10 +35,7 @@
   <header>
     <button id="menu" class="icon" aria-label="Show chats" aria-controls="side" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     <button id="who" aria-haspopup="true" aria-expanded="false" aria-controls="models"><span><b id="who-name"></b><small id="who-place"></small></span><svg aria-hidden="true"><use href="#i-down"/></svg></button>
-    <div id="models" role="group" aria-label="Which model answers" hidden>
-      <button data-place="server"><svg aria-hidden="true"><use href="#i-server"/></svg><span><b>Qwen3.8 27B</b><small>Best answers, in many languages. On a server; needs internet.</small></span><i></i></button>
-      <button data-place="device"><svg aria-hidden="true"><use href="#i-device"/></svg><span><b>Qwen3 1.7B</b><small id="device-about">Private: runs on this device. One download of 1.1 GB. Weaker, and best in English.</small></span><i></i></button>
-    </div>
+    <div id="models" role="group" aria-label="Which model answers" hidden></div>
     <button id="mini" hidden aria-label="Show the download"><i></i><span></span></button>
   </header>
   <section id="scroll" tabindex="-1"><div id="talk"></div></section>

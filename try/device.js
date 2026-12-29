@@ -1,12 +1,27 @@
 // The model on this device: keeps its files in the browser and runs it on the
 // graphics card, beside the page. It only gets files and never sends a word.
 import start, { begin_card, next_card, open_card } from "./card/langrad.js";
+import { MODELS } from "./models.js";
 
-const BASE = new URL("../models/qwen3-1.7b-4bit/", import.meta.url);
-const FOLDER = "qwen3-1.7b-4bit";
+// The page starts one of these for each model it uses: device.js?its-id
+const MODEL = MODELS[decodeURIComponent(location.search.slice(1))];
+const FOLDER = MODEL.folder;
+const BASE = new URL(`../models/${FOLDER}/`, import.meta.url);
+// Several ways to the same files. From some networks one connection in three to
+// the website hardly moves, and a browser keeps using the one it has. Each of
+// these is a connection of its own: also the third, as browsers do not mix
+// requests with and without cookies. What the files must be is always asked
+// from BASE, so another way can only be faster or slower, never change them.
+const WAYS = [
+  [BASE, "same-origin"],
+  [new URL(`https://langrad-models.accuard.workers.dev/models/${FOLDER}/`), "omit"],
+  [BASE, "omit"],
+];
+let way = 0;
+const SLOW = 150e3; // bytes a second; below this the other way is tried
+const LOOK = 6000; // milliseconds before judging
 const AT_ONCE = 4;
 const CONTEXT = 2048;
-const NEEDS = 700e6; // bytes that the largest table takes on the card
 const say = (m) => postMessage(m);
 
 let engine;
@@ -39,13 +54,13 @@ async function sizes(dir) {
 
 // Why this browser cannot do it, or nothing.
 async function problem() {
-  if (/iPhone|iPad|Android|Mobile/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)))
-    return "This model is too large for phones and tablets. Open this page on a computer.";
+  if (MODEL.size > 200e6 && (/iPhone|iPad|Android|Mobile/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent))))
+    return "This model is too large for phones and tablets. Choose a smaller one, or open this page on a computer.";
   if (!navigator.gpu) return "This browser does not let pages use the graphics card. A new Chrome, Edge or Safari on a computer does.";
   const card = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" }).catch(() => null);
   if (!card || card.info?.isFallbackAdapter) return "No usable graphics card was found.";
-  if (card.limits.maxStorageBufferBindingSize < NEEDS || card.limits.maxBufferSize < NEEDS) return "The graphics card is too small for this model.";
-  if (navigator.deviceMemory < 8) return "This device has too little memory for this model.";
+  if (card.limits.maxStorageBufferBindingSize < MODEL.needs || card.limits.maxBufferSize < MODEL.needs) return "The graphics card is too small for this model.";
+  if (navigator.deviceMemory < MODEL.memory) return "This device has too little memory for this model.";
   if (!navigator.storage?.getDirectory) return "This browser cannot keep the model.";
 }
 
@@ -61,10 +76,14 @@ async function look() {
 const hex = (bytes) => [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
 
 async function part(dir, p, signal, more) {
-  for (let tries = 0; ; tries++) {
+  for (let tries = 0, slow = 0; ; tries++) {
     let read = 0;
+    const mine = way;
+    const turn = new AbortController(); // gives up on this way, not on the download
+    // After trying all ways twice the network itself is slow, and we wait.
+    const watch = slow < 2 * WAYS.length && setTimeout(() => { if (read < Math.min(p.size, SLOW * LOOK / 1000)) turn.abort(); }, LOOK);
     try {
-      const reply = await fetch(new URL(p.path, BASE), { signal, cache: "no-store" });
+      const reply = await fetch(new URL(p.path, WAYS[mine][0]), { signal: AbortSignal.any([signal, turn.signal]), cache: "no-store", credentials: WAYS[mine][1] });
       if (!reply.ok) throw new Error(`the server answered ${reply.status}`);
       const bytes = new Uint8Array(p.size);
       for (const reader = reply.body.getReader(); ;) {
@@ -86,8 +105,13 @@ async function part(dir, p, signal, more) {
       return;
     } catch (e) {
       more(-read);
-      if (signal.aborted || e.name === "QuotaExceededError" || tries === 4) throw e;
+      if (signal.aborted || e.name === "QuotaExceededError") throw e;
+      if (way === mine) way = (mine + 1) % WAYS.length;
+      if (turn.signal.aborted) { slow++; tries--; continue; }
+      if (tries === 4) throw e;
       await new Promise((go) => setTimeout(go, 1000 * 2 ** tries));
+    } finally {
+      clearTimeout(watch);
     }
   }
 }
@@ -187,7 +211,15 @@ async function remove() {
   await look();
 }
 
-const orders = { look, get, open, ask, remove };
+function pieces({ text: words }) {
+  const bytes = new TextEncoder().encode(words);
+  const at = engine.room(bytes.length);
+  new Uint8Array(engine.memory.buffer, at, bytes.length).set(bytes);
+  right(engine.pieces());
+  say({ is: "pieces", pieces: JSON.parse(text()) });
+}
+
+const orders = { look, get, open, ask, remove, pieces };
 onmessage = async ({ data }) => {
   if (data.do === "pause") return pause?.abort();
   if (data.do === "stop") return void (stop = true);
