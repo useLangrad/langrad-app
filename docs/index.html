@@ -15,7 +15,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the text</a>
-<nav class="site" aria-label="Main"><a class="logo" href="../" aria-label="Langrad, home"><img src="../icon.svg" alt="">Langrad</a><a href="../">Home</a><a href="../docs/" aria-current="page">Docs</a><a href="../try/">Try it</a><a href="../teach/">Teach an AI</a><a class="load" href="../#download">Download</a></nav>
+<nav class="site" aria-label="Main"><a class="logo" href="../" aria-label="Langrad, home"><img src="../icon.svg" alt="">Langrad</a><a href="../">Home</a><a href="../docs/" aria-current="page">Docs</a><a href="../try/">Try it</a><a href="../teach/">Teach an AI</a><a href="../own-model/">Get your own model</a><a href="https://market.langrad.com/">Marketplace</a><a class="load" href="../#download">Download</a></nav>
 <div class="docs">
 <aside id="side">
 <button type="button" id="contents" aria-expanded="false" aria-controls="toc"><span>Contents</span><b id="here"></b></button>
@@ -25,7 +25,8 @@
 <p class="label">Your privacy</p><ul><li><a href="#where">Where your words go</a></li><li><a href="#safety">You stay in control</a></li></ul>
 <p class="label">Use it</p><ul><li><a href="#chat">Chat and memory</a></li><li><a href="#teach">Teach your worker</a></li><li><a href="#code">Repair code</a></li><li><a href="#speech">Speech</a></li><li><a href="#pictures">Pictures</a></li><li><a href="#office">Letters, invoices, research</a></li><li><a href="#workflows">Workflows</a></li></ul>
 <p class="label">Connect it</p><ul><li><a href="#share">Share a worker</a></li><li><a href="#api">Other programs</a></li><li><a href="#backup">Encrypted backup</a></li></ul>
-<p class="label">Crypto</p><ul><li><a href="#watch">Watch addresses</a></li><li><a href="#tokens">Look into tokens</a></li></ul>
+<p class="label">Your own AI</p><ul><li><a href="#own">Bring your own model</a></li><li><a href="#rent">Rent a graphics card</a></li><li><a href="#market">The market</a></li></ul>
+<p class="label">Crypto</p><ul><li><a href="#watch">Watch addresses</a></li><li><a href="#tokens">Look into tokens</a></li><li><a href="#holder">Token benefits</a></li></ul>
 <p class="label">Help</p><ul><li><a href="#browser">Without installing</a></li><li><a href="#trouble">When something goes wrong</a></li><li><a href="#limits">What does not work yet</a></li><li><a href="#commands">All commands</a></li></ul>
 </nav></div>
 </aside>
@@ -291,6 +292,56 @@ langrad backup restore ID --to new-folder</code></pre>
 <p>By itself, a backup is made only while the window of Langrad is open. Models are not in it, because you can download them again.</p>
 </section>
 
+<section id="own"><p class="label">Your own AI</p>
+<h2>Bring your own model</h2>
+<p>You are not bound to the models we list. Bring one you already have, and teach it like any other.</p>
+<pre><code>langrad models add Qwen/Qwen3-0.6B              # a public model on Hugging Face
+langrad models add ~/my-model --license MIT     # a folder on this computer
+langrad models add ollama:qwen3:0.6b            # one that Ollama keeps here
+langrad models add ~/Downloads/model.gguf       # a GGUF file, as LM Studio uses</code></pre>
+<p>In the window it is on the page <b>Models</b>. Langrad tries the model once before it stays installed. Models of the types qwen2, qwen3 and llama run here.</p>
+<h3>Teach it from a file</h3>
+<p>Besides correcting answers one by one, you can give a file of questions with their right answers.</p>
+<pre><code>langrad teach dev --from tickets.csv</code></pre>
+<p>You make this file yourself, from what your worker should know: old support tickets with their answers, the questions customers ask most, your prices and house rules. In Excel or Google Sheets, write <code>question</code> and <code>answer</code> in the first row, one example in each row below, and save it as CSV.</p>
+<pre><code>question,answer
+When do you open?,"We open at 9, and at 10 on Mondays."
+Can I return a bike I have ridden?,"Yes, within 45 days."</code></pre>
+<p>Want to try first? <a href="../examples.csv" download>Download an example file</a> with 24 support tickets to sort.</p>
+<ul><li>The file is <code>.jsonl</code>, <code>.json</code>, <code>.csv</code> or <code>.tsv</code>, with up to 5,000 examples.</li><li>From 20 examples on, one in ten is kept back to test what the worker learned.</li><li>All of it happens on your computer and works without internet.</li><li>After teaching, compare the versions and keep the better one, as in <a href="#teach">Teach your worker</a>.</li></ul>
+</section>
+
+<section id="rent"><p class="label">Your own AI</p>
+<h2>Rent a graphics card</h2>
+<p>If your computer is slow, a worker can learn on a graphics card that you rent by the hour at Runpod. You use your own key there and pay Runpod directly. Langrad takes nothing.</p>
+<ol><li>Make an account at Runpod, put some money on it and make a key.</li><li>Open <b>Workers</b>, choose your worker and press <b>Teach it on a rented graphics card</b>.</li><li>Look at the price of an hour and the most it can cost, then agree.</li></ol>
+<pre><code>langrad gpu connect
+langrad gpu teach desk --minutes 60
+langrad keep desk 1</code></pre>
+<ul><li>The machine ends by itself: when the work is done, when your minutes are over, or when you stop it.</li><li>The questions and answers this worker learns from leave your computer for this. Your chats, notes and files do not.</li></ul>
+<p class="tip"><b>Tried once on a real rented machine.</b> One small worker learned there in five minutes for about $0.02. Other cards and larger models were not tried yet.</p>
+</section>
+
+<section id="market"><p class="label">Your own AI</p>
+<h2>The market</h2>
+<p>At <a href="https://market.langrad.com/">market.langrad.com</a> people offer workers they taught, and you can get them. It is a test version: workers are free, and nothing can be bought or paid out yet.</p>
+<h3>Connect your wallet</h3>
+<ol><li>Open the market and press <b>Connect wallet</b>.</li><li>Choose your wallet. Only wallets installed in your browser are shown.</li><li>Sign the short text. It moves no money and approves nothing.</li></ol>
+<p>The market never asks for the key or the recovery phrase of a wallet.</p>
+<h3>Get a worker</h3>
+<pre><code>langrad market use https://market.langrad.com
+langrad market search rust
+langrad market get mira/rust-helper</code></pre>
+<p>Langrad installs the model the worker needs and checks the file against its fingerprint.</p>
+<h3>Offer your own</h3>
+<ol><li>Choose your name as a creator on the page of the market.</li><li>Connect the app: <code>langrad market connect</code>, or the page <b>Market</b> in the window.</li><li>Hand it in. Langrad tests the worker with 100 general questions and shows you every correction it learned from, before anything is sent.</li><li>A reviewer tests the file on their own computer. Only after that can others find it. Nobody reviews their own work.</li></ol>
+<pre><code>langrad market publish dev --name rust-helper --about "…" --terms "…" --price 0</code></pre>
+<p class="tip"><b>A worker can repeat what it learned.</b> Do not hand in one that learned something private.</p>
+<h3>Put it on the chain</h3>
+<p>When your worker is on the market, its card shows <b>Put on chain</b>. Your wallet then writes one entry into the public Registry on Robinhood Chain: which wallet made the worker, and the fingerprint of its file.</p>
+<ul><li>It costs a small fee in ETH for the chain, and moves nothing else.</li><li>The market looks at the chain before it believes the entry. Then everybody sees the transaction beside the worker and can open it in the explorer.</li><li><b>An entry is public and stays for ever.</b> The Registry holds no money. Independent auditors have not checked it yet.</li></ul>
+</section>
+
 <section id="watch"><p class="label">Crypto</p>
 <h2>Watch addresses</h2>
 <p>Add a public address on Robinhood Chain, and Langrad tells you when something happens there. It only looks. It cannot move money.</p>
@@ -313,12 +364,21 @@ langrad token rules largest=8 holders=50</code></pre>
 <p>You can also launch a coin there, through the service Pons. You need an account at Pons. Langrad checks first and asks you to type the ticker. <b>A launch is real, public and cannot be taken back.</b> Read our <a href="../terms/#crypto">terms on crypto</a> first, and find out whether your country allows it.</p>
 </section>
 
+<section id="holder"><p class="label">Crypto</p>
+<h2>Token benefits</h2>
+<p><b>There is no Langrad token yet.</b> Any token that claims to be it is not ours. This is how it is built to work once there is one.</p>
+<ul><li>The tokens in your wallet give you a level. Each level includes units for paid services of the market, every day.</li><li>Nothing is locked, sent or approved. You sign in with your wallet, and the market reads your balance from the chain.</li><li>What you held at 00:00 UTC and still hold counts. Tokens bought today count from the next midnight.</li><li>Whoever sells their tokens loses the level, and nothing else.</li><li>Everything that runs on your own computer stays free for everybody, with or without tokens.</li></ul>
+<pre><code>langrad market holder</code></pre>
+<p>In the window it is under <b>Market</b>, <b>Token benefits</b>.</p>
+</section>
+
 <section id="browser"><p class="label">Help</p>
 <h2>Without installing</h2>
 <p>You can try Langrad without installing anything.</p>
 <div class="scroll"><table><thead><tr><th>Page</th><th>What it does</th></tr></thead><tbody>
 <tr><td><a href="../try/">Try it</a></td><td>Chat with Langrad Pro on our server, or load a model onto your own device. Free use of the server has a daily limit.</td></tr>
-<tr><td><a href="../teach/">Teach an AI</a></td><td>Correct a tiny model and watch it learn inside the page. It forgets when you close the page.</td></tr>
+<tr><td><a href="../teach/">Teach an AI</a></td><td>Correct a tiny model, or give it a file of examples, and watch it learn inside the page. Nothing you write is sent.</td></tr>
+<tr><td><a href="https://market.langrad.com/">Marketplace</a></td><td>Look at workers that others taught, and offer your own.</td></tr>
 <tr><td><a href="../talk/">Shared AIs</a></td><td>Talk to workers that other people share right now.</td></tr>
 </tbody></table></div>
 <p>The app can do more: it works on your files, keeps what it learned, and needs no internet for a chat.</p>
@@ -347,6 +407,8 @@ langrad token rules largest=8 holders=50</code></pre>
 <li>Learning at night is only on a Mac.</li>
 <li>The Windows version is tested automatically, but not yet by us on a real PC.</li>
 <li>There is no web search, and workflows cannot send messages.</li>
+<li>The market is a test version without money, and there is no Langrad token yet.</li>
+<li>Teaching on a rented graphics card was tried once, with one small model.</li>
 <li>The translations of the window have not been checked by native speakers.</li>
 <li>Outside experts have not checked the encryption yet.</li>
 </ul>

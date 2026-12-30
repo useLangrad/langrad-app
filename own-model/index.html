@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Get your own model · Langrad</title>
+<meta name="description" content="Say what kind of AI model you need. Langrad finds the data, builds and tests it, and you get a model that runs on your own computer.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://langrad.com/own-model/">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<nav class="site" aria-label="Main"><a class="logo" href="../" aria-label="Langrad, home"><img src="../icon.svg" alt="">Langrad</a><a href="../">Home</a><a href="../try/">Try it</a><a href="../teach/">Teach an AI</a><a href="../own-model/" aria-current="page">Get your own model</a><a href="https://market.langrad.com/">Marketplace</a><a class="load" href="../#download">Download</a></nav>
+<main>
+<h1>Get your own model. <span>Made for you.</span></h1>
+<p class="lead">Say what you need it for. We find data that may be used for it, build the model on an open one, and test it. You get a model that runs on your own computer.</p>
+<p class="closed" id="closed" hidden><b>Orders are not open yet.</b> You can already choose and see the price. Nothing is ordered, saved or paid. Below you read how it will work.</p>
+
+<form id="order" novalidate>
+<section aria-labelledby="h-kind">
+<h2 id="h-kind"><i>1</i> What kind of model</h2>
+<div class="row">
+<div><label for="find">Search</label><input id="find" type="search" autocomplete="off" placeholder="trading, emails, SQL …"></div>
+<div><label for="group">Field</label><select id="group"><option value="">All fields</option></select></div>
+</div>
+<p class="note" id="count" role="status"></p>
+<div id="types" role="radiogroup" aria-labelledby="h-kind"></div>
+<p class="warning" id="warning" hidden></p>
+<p class="wrong" data-for="type" hidden></p>
+</section>
+
+<section aria-labelledby="h-make">
+<h2 id="h-make"><i>2</i> Make it yours</h2>
+<label for="name">Its name</label>
+<input id="name" name="name" autocomplete="off" spellcheck="false" maxlength="30" placeholder="desk-helper" aria-describedby="name-note">
+<p class="note" id="name-note">3 to 30 small letters, digits or hyphens.</p>
+<p class="wrong" data-for="name" hidden></p>
+
+<div class="row">
+<div><label for="style">How it answers</label><select id="style" name="style"></select></div>
+<div><label for="language">Language</label><select id="language" name="language"></select></div>
+</div>
+<p class="note">Small models are best in English. Other languages are weaker.</p>
+<p class="wrong" data-for="style" hidden></p><p class="wrong" data-for="language" hidden></p>
+
+<fieldset><legend>Size</legend><div id="sizes"></div></fieldset>
+<p class="wrong" data-for="size" hidden></p>
+
+<label for="purpose">What it is for</label>
+<textarea id="purpose" name="purpose" rows="3" maxlength="400" placeholder="Explain order types to people who are new to trading, in short answers." aria-describedby="purpose-note"></textarea>
+<p class="note" id="purpose-note">A sentence or two. Do not write passwords, keys or anything private here. <span id="left"></span></p>
+<p class="wrong" data-for="purpose" hidden></p>
+</section>
+
+<section aria-labelledby="h-price">
+<h2 id="h-price"><i>3</i> Price</h2>
+<div class="card">
+<p id="summary">Choose a kind of model to see its price.</p>
+<p class="price"><b id="price">–</b> <span id="final"></span></p>
+<p class="note">You pay once, with ETH from your own wallet. Paying with a Langrad token comes when there is one. If we cannot build a model that passes its test, you get the money back.</p>
+</div>
+<button id="go">Check my order</button>
+<p id="result" role="status" aria-live="polite"></p>
+</section>
+</form>
+
+<section class="how">
+<h2>How it is made</h2>
+<ol>
+<li><b>Data.</b> We search public data for your subject and take only what its licence allows us to use. Where there is too little, a larger model writes more examples, and bad ones are sorted out.</li>
+<li><b>Building.</b> Your model is built on an open model of the size you chose. Where it needs training, that happens on graphics cards that we rent.</li>
+<li><b>Test.</b> It answers 100 general questions and a test for its own task. If it fails, we build again or pay you back.</li>
+<li><b>Yours.</b> It arrives in the Langrad app as a worker, and as a file for Ollama. It then runs on your computer, also without internet.</li>
+</ol>
+<h2>What to know before</h2>
+<ul>
+<li>These are small models. They make mistakes and state wrong things with confidence. Check what matters.</li>
+<li>No model here gives advice about money, health or law, and none can foresee a market.</li>
+<li>What you write in this form goes to our server and to the machines that build your model. What you later ask your model stays on your computer.</li>
+</ul>
+</section>
+</main>
+<footer class="end"><a href="../">Home</a><a href="../docs/">Docs</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></footer>
+<script type="module" src="page.js"></script>
+</body>
+</html>

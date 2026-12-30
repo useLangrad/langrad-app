@@ -1,0 +1,25 @@
+question,answer
+Sort this ticket: my subscription price has not arrived in my account. I need it today.,BILLING / P1
+Sort this ticket: my card payment has not arrived in my account.,BILLING / P3
+Sort this ticket: sync on my laptop crashes when I open it. I need it today.,TECH / P1
+Sort this ticket: the login page stopped working after the update.,TECH / P3
+Sort this ticket: I want to change the address for the replacement part. I need it today.,SHIPPING / P1
+Sort this ticket: the app crashes when I open it.,TECH / P3
+Sort this ticket: the app is very slow. I need it today.,TECH / P1
+Sort this ticket: the second box is three days late.,SHIPPING / P3
+Sort this ticket: the export button stopped working after the update. This is urgent!,TECH / P1
+Sort this ticket: where is order 5512. I need it today.,SHIPPING / P1
+Sort this ticket: sync on my laptop stopped working after the update. I need it today.,TECH / P1
+Sort this ticket: the last bill has not arrived in my account. This is urgent!,BILLING / P1
+Sort this ticket: sync on my laptop is very slow.,TECH / P3
+Sort this ticket: my delivery is three days late. I need it today.,SHIPPING / P1
+"Sort this ticket: I was charged twice, please look at the refund. This is urgent!",BILLING / P1
+Sort this ticket: order 5512 arrived damaged. I need it today.,SHIPPING / P1
+Sort this ticket: the login page is very slow. This is urgent!,TECH / P1
+Sort this ticket: I get error 500 with the login page.,TECH / P3
+Sort this ticket: why did my card payment go up this month.,BILLING / P3
+Sort this ticket: why did the last bill go up this month.,BILLING / P3
+Sort this ticket: I want to change the address for my delivery. This is urgent!,SHIPPING / P1
+Sort this ticket: where is the replacement part. I need it today.,SHIPPING / P1
+"Sort this ticket: I was charged twice, please look at the last bill. I need it today.",BILLING / P1
+"Sort this ticket: I was charged twice, please look at my invoice.",BILLING / P3
