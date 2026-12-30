@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Teach an AI in this page · Langrad</title>
 <meta name="description" content="Correct a small AI and watch it learn your answer, inside this page. What you write stays on this device.">
 <meta name="theme-color" content="#000000">
@@ -21,6 +21,13 @@
 <section id="begin">
 <button id="start">Load the model</button>
 <p class="note" id="size">A download of about 10 MB, once. It is Langrad Tiny, our own model with 5 million weights: very small, so it knows little and is often wrong. That is why you teach it.</p>
+<details id="own"><summary>Use a model of your own</summary>
+<p class="note">A small one of the types qwen2, qwen3 or llama, up to 700 MB. The larger it is, the longer each lesson takes: with 135 million weights allow half a minute or more. For larger ones, use <a href="../#download">the app</a>. Hugging Face sees which model you load from there, and nothing else.</p>
+<form id="hub"><label for="repo">A public model on Hugging Face</label>
+<div class="row"><input id="repo" autocomplete="off" spellcheck="false" placeholder="HuggingFaceTB/SmolLM2-135M-Instruct"><button>Load</button></div></form>
+<label for="files">Or its files on this device: config.json, tokenizer.json, model.safetensors</label>
+<input id="files" type="file" multiple accept=".json,.safetensors">
+</details>
 </section>
 
 <section id="work" hidden>
@@ -38,6 +45,13 @@
 </form>
 </div>
 
+<details id="many"><summary>Teach it with a file</summary>
+<p class="note">A .jsonl, .json or .csv file with questions and answers, up to 100 short ones. It is read on this device and not sent.</p>
+<input id="file" type="file" accept=".jsonl,.json,.csv,.tsv" aria-label="File with questions and answers">
+<p id="found" role="status" hidden></p>
+<button type="button" id="learn" hidden>Teach these</button>
+</details>
+
 <div id="learning" class="card" hidden>
 <h2 id="step">Reading ordinary conversations</h2>
 <progress id="bar" max="1" value="0"></progress>
@@ -52,9 +66,12 @@
 <p class="note" id="facts"></p>
 </div>
 
-<div id="known" hidden><h2>What you taught it</h2><ol id="lessons"></ol><button type="button" class="ghost" id="forget">Forget everything</button></div>
+<div id="known" hidden><h2>What you taught it</h2><ol id="lessons"></ol>
+<p class="note" id="stays"></p>
+<div class="row"><button type="button" id="model">Download your AI</button><button type="button" class="ghost" id="pairs">Download the lessons</button><button type="button" class="ghost" id="forget">Forget everything</button></div>
+<p class="note">Your AI is a GGUF file for Ollama, LM Studio, or <code>langrad models add</code>. The lessons are a file for the Langrad app, where a larger model can learn them.</p></div>
 </section>
-<p class="note end">Learned by heart does not mean understood: ask in other words and it may be wrong again. Lessons last as long as this page is open. To keep a worker that learns, <a href="../#download">install Langrad</a>.</p>
+<p class="note end">Learned by heart does not mean understood: ask in other words and it may be wrong again. For larger models and longer lessons, <a href="../#download">install Langrad</a>.</p>
 </main>
 <script src="page.js"></script>
 </body>

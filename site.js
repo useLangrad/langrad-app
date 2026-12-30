@@ -105,20 +105,27 @@ for (let i = 0; i < 84; i++) {
   $("#dots").append(dot);
 }
 
-// Models: sizes in MB as downloaded, with 8 bits, with 4 bits
+// Models: sizes in MB as downloaded, with 8 bits, with 4 bits. Those for speech
+// and pictures have no smaller copies, and the Llama ones already are such. The last word is shown beside the name.
 const models = [
   ["qwen3-1.7b", "The best answers here", 4100, 1800, 1100],
   ["qwen3-0.6b", "Faster, simpler answers", 1500, 645, 424],
+  ["qwen3-1.7b-uncensored", "Refuses far less. For adults", 3453, 1800, 1100, "18+"],
+  ["llama-3.2-1b-roleplay", "Adult roleplay and flirting. Built with Llama", 1123, 0, 0, "18+"],
+  ["llama-3.2-1b-dominatrix", "Adult chat, stricter tone. Built with Llama", 1123, 0, 0, "18+"],
   ["qwen2.5-coder-0.5b", "Questions about programming", 988, 532, 353],
   ["smollm2-360m", "Older computers", 724, 386, 229],
   ["smollm2-135m", "Trying it out", 269, 145, 92],
+  ["whisper-small", "Turns speech into text", 968, 0, 0, "Speech"],
+  ["sdxs-512", "Makes pictures from a description", 1767, 0, 0, "Pictures"],
 ];
-$("#which").innerHTML = models.map(([name], i) => `<label><input type="radio" name="model" value="${i}"${i ? "" : " checked"}><span>${name}</span></label>`).join("");
+$("#which").innerHTML = models.map(([name, , , , , kind], i) => `<label><input type="radio" name="model" value="${i}"${i ? "" : " checked"}><span>${name}${kind ? `<small>${kind}</small>` : ""}</span></label>`).join("");
 const written = mb => mb >= 1000 ? (mb / 1000).toFixed(1) + " GB" : Math.round(mb) + " MB";
 let shown = 0, run = 0;
 function choose() {
-  const model = models[$("[name=model]:checked").value], bits = +$("[name=bits]:checked").value, to = model[2 + bits], from = shown || to, start = performance.now(), me = ++run;
+  const model = models[$("[name=model]:checked").value], bits = model[3] ? +$("[name=bits]:checked").value : 0, to = model[2 + bits], from = shown || to, start = performance.now(), me = ++run;
   $("#good").textContent = model[1];
+  $(".switch").style.visibility = model[3] ? "" : "hidden";
   $("#sizenote").textContent = bits ? `on your disk, made from a download of ${written(model[2])}` : "to download, once";
   $("#meter").style.width = Math.max(2, to / 41) + "%";
   shown = to;

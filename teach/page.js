@@ -5,12 +5,14 @@ let busy = false;
 let question = "";
 let into; // where the answer that is being written goes
 let losses = [];
+const STAYS = "They stay in this browser, on this device, until you press Forget everything.";
+let found = []; // lessons read from a file
 let after; // what to do once the engine is free
 
 const state = (text, wrong) => { $("state").textContent = text; $("state").classList.toggle("wrong", !!wrong); };
 const working = (on) => {
   busy = on;
-  for (const b of document.querySelectorAll("form button, #forget")) b.disabled = on;
+  for (const b of document.querySelectorAll("form button, #known button, #learn, input[type=file]")) b.disabled = on;
 };
 const send = (m, then) => { working(true); after = then; worker.postMessage(m); };
 
@@ -33,6 +35,9 @@ worker.onerror = () => state("This browser cannot run the model", true);
 worker.onmessage = ({ data: m }) => {
   if (m.percent !== undefined) state(`${m.kept ? "Opening" : "Loading"} the model: ${m.percent}% of ${Math.round(m.bytes / 1e6)} MB`);
   if (m.ready) {
+    for (const l of m.lessons) lessons.set(l.question, l.answer);
+    if (lessons.size) $("stays").textContent = STAYS;
+    show();
     state("Ready, on this device");
     $("begin").hidden = true;
     $("work").hidden = false;
@@ -44,6 +49,18 @@ worker.onmessage = ({ data: m }) => {
     $("step").textContent = `Reading ordinary conversations, ${m.study.ready} of ${m.study.of}`;
     $("bar").value = m.study.ready / m.study.of;
   }
+  if (m.study?.read) {
+    $("step").textContent = `Reading your lessons, ${m.study.read} of ${m.study.of}`;
+    $("bar").value = m.study.read / m.study.of;
+  }
+  if (m.found) {
+    const { lessons: all, left_out: out, more } = m.found;
+    found = all;
+    const left = out.incomplete + out.too_long + out.not_offered + more;
+    $("found").hidden = $("learn").hidden = false;
+    $("found").textContent = `${all.length} lessons found${left ? `, ${left} left out: too long, incomplete, or over 100` : ""}. The first: ${all[0].question} → ${all[0].answer}`;
+  }
+  if (m.file) save("langrad-taught.gguf", m.file);
   if (m.study?.update) {
     losses.push(m.study.loss);
     $("step").textContent = `Update ${m.study.update}`;
@@ -53,6 +70,7 @@ worker.onmessage = ({ data: m }) => {
   if (m.taught) {
     const t = m.taught;
     $("learning").hidden = true;
+    $("stays").textContent = t.kept ? STAYS : "This browser does not let the page keep them, so they last until you close it.";
     $("facts").textContent = t.stopped
       ? "You stopped it, so it may know only part of your answer."
       : `${t.known ? "Learned" : "Not fully learned"} after ${t.updates} updates in ${t.seconds.toFixed(0)} seconds, on one core of this device.`;
@@ -68,12 +86,53 @@ worker.onmessage = ({ data: m }) => {
     state(m.error, true);
     $("learning").hidden = true;
     after = undefined;
-    $("start").disabled = false;
+    if ($("work").hidden) for (const b of document.querySelectorAll("#begin button, #begin input")) b.disabled = false;
     working(false);
   }
 };
 
-$("start").onclick = () => { $("start").disabled = true; state("Loading the model"); worker.postMessage({ start: true }); };
+const begin = (from) => {
+  for (const b of document.querySelectorAll("#begin button, #begin input")) b.disabled = true;
+  state("Loading the model");
+  worker.postMessage({ start: from });
+};
+$("start").onclick = () => begin({ ours: true });
+$("hub").onsubmit = (e) => { e.preventDefault(); if ($("repo").value.trim()) begin({ hub: $("repo").value }); };
+$("files").onchange = () => { if ($("files").files.length) begin({ files: [...$("files").files] }); };
+
+function save(name, content) {
+  const url = URL.createObjectURL(new Blob([content]));
+  const a = Object.assign(document.createElement("a"), { href: url, download: name });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+$("model").onclick = () => { if (!busy) { state("Making the file"); send({ export: true }); } };
+$("pairs").onclick = () => save("lessons.jsonl", [...lessons].map(([question, answer]) => JSON.stringify({ question, answer }) + "\n").join(""));
+
+$("file").onchange = async () => {
+  const f = $("file").files[0];
+  if (busy || !f) return;
+  $("found").hidden = $("learn").hidden = true;
+  if (f.size > 20e6) return state("This file is larger than 20 MB", true);
+  state("Reading the file");
+  send({ read: [f.name, await f.text()] });
+};
+$("learn").onclick = () => {
+  if (busy || !found.length) return;
+  const all = found;
+  $("answers").hidden = $("result").hidden = $("learn").hidden = true;
+  $("learning").hidden = false;
+  losses = [];
+  draw();
+  state("Learning");
+  send({ teach: all }, () => {
+    for (const l of all) { lessons.delete(l.question); lessons.set(l.question, l.answer); }
+    show();
+    $("found").textContent = `${$("facts").textContent} Now ask it one of them.`;
+    $("question").value = all[0].question;
+    $("question").focus();
+  });
+};
 
 $("ask").onsubmit = (e) => {
   e.preventDefault();
@@ -98,7 +157,7 @@ $("teach").onsubmit = (e) => {
   losses = [];
   draw();
   state("Learning");
-  send({ teach: { question, answer: right } }, () => {
+  send({ teach: [{ question, answer: right }] }, () => {
     lessons.delete(question);
     lessons.set(question, right);
     show();

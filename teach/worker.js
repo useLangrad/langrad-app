@@ -18,8 +18,44 @@ function give(parts) {
 }
 const giveJson = (v) => give([new TextEncoder().encode(JSON.stringify(v))]);
 
+const made = () => new Uint8Array(engine.memory.buffer, engine.made_at(), engine.made_size()).slice();
+
+// What was learned stays in this browser, apart for each model.
+const kept = (how, run) => new Promise((go, fail) => {
+  const ask = indexedDB.open("langrad-teach", 1);
+  ask.onupgradeneeded = () => ask.result.createObjectStore("kept");
+  ask.onerror = () => fail(ask.error);
+  ask.onsuccess = () => {
+    const t = ask.result.transaction("kept", how);
+    const r = run(t.objectStore("kept"));
+    t.oncomplete = () => { ask.result.close(); go(r?.result); };
+    t.onabort = t.onerror = () => { ask.result.close(); fail(t.error); };
+  };
+});
+let model = "";
+async function keep() {
+  try {
+    check(engine.keep());
+    const v = { lessons: text(), learned: made() };
+    await kept("readwrite", (s) => s.put(v, model));
+    return true;
+  } catch { return false; } // private windows and full disks; the lessons still work
+}
+
+const MOST = 700e6; // the page keeps the model twice while it loads
+
+async function pieces(reply, seen) {
+  const all = [];
+  for (const reader = reply.body.getReader(); ;) {
+    const { done, value } = await reader.read();
+    if (done) return all;
+    all.push(value);
+    seen(value.length);
+  }
+}
+
 // The browser keeps the files, so the second visit needs no download.
-async function open() {
+async function ours() {
   const list = await (await fetch("model/files.json")).json();
   const cache = await self.caches?.open(`langrad-teach-${list.id}`).catch(() => null);
   for (const name of await self.caches?.keys().catch(() => []) ?? []) {
@@ -34,21 +70,66 @@ async function open() {
       const old = await cache?.match(url);
       const reply = old ?? await fetch(url);
       if (!reply.ok) throw new Error(`The model could not be loaded (${reply.status}).`);
-      const pieces = [];
-      for (const reader = reply.body.getReader(); ;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        pieces.push(value);
-        got += value.length;
-        say({ percent: Math.min(100, Math.floor(100 * got / total)), bytes: total, kept: !!old });
-      }
-      if (pieces.reduce((n, p) => n + p.length, 0) !== part.size) throw new Error("The download was cut off. Load the page again.");
-      if (!old) await cache?.put(url, new Response(new Blob(pieces))).catch(() => {});
-      all.push(...pieces);
+      const some = await pieces(reply, (n) => { got += n; say({ percent: Math.min(100, Math.floor(100 * got / total)), bytes: total, kept: !!old }); });
+      if (some.reduce((n, p) => n + p.length, 0) !== part.size) throw new Error("The download was cut off. Load the page again.");
+      if (!old) await cache?.put(url, new Response(new Blob(some))).catch(() => {});
+      all.push(...some);
     }
     give(all);
   }
+  return list.id;
+}
+
+// A public model on Hugging Face, straight from there.
+async function hub(name) {
+  const at = /^(?:https:\/\/huggingface\.co\/)?([\w.-]+\/[\w.-]+?)\/?$/.exec(name.trim())?.[1];
+  if (!at) throw new Error("Write the name as on Hugging Face, such as HuggingFaceTB/SmolLM2-135M-Instruct.");
+  for (const file of FILES) {
+    const reply = await fetch(`https://huggingface.co/${at}/resolve/main/${file}`).catch(() => { throw new Error("Hugging Face does not answer."); });
+    if (!reply.ok && file === "tokenizer_config.json") { give([new TextEncoder().encode("{}")]); continue; }
+    if (!reply.ok) throw new Error(reply.status === 404 && file === "model.safetensors" ? "This model has no model.safetensors in one piece. Larger models need the app." : `${file} of ${at} could not be loaded (${reply.status}).`);
+    const total = Number(reply.headers.get("Content-Length")) || 0;
+    if (total > MOST) throw new Error("This model is too large for a web page. Use the app for it.");
+    let got = 0;
+    give(await pieces(reply, (n) => {
+      got += n;
+      if (got > MOST) throw new Error("This model is too large for a web page. Use the app for it.");
+      if (file === "model.safetensors") say({ percent: total ? Math.min(100, Math.floor(100 * got / total)) : 0, bytes: total || got });
+    }));
+  }
+  return `hub:${at}`;
+}
+
+// The files of a model on this device. They are read here and not sent.
+async function files(all) {
+  const digest = [];
+  for (const file of FILES) {
+    const f = all.find((f) => f.name === file);
+    if (!f && file === "tokenizer_config.json") { give([new TextEncoder().encode("{}")]); continue; }
+    if (!f) throw new Error(`Choose ${file} too. Needed are config.json, tokenizer.json and model.safetensors.`);
+    if (f.size > MOST) throw new Error("This model is too large for a web page. Use the app for it.");
+    const raw = new Uint8Array(await f.arrayBuffer());
+    give([raw]);
+    if (file !== "tokenizer_config.json") digest.push(...new Uint8Array(await crypto.subtle.digest("SHA-256", raw)));
+  }
+  const id = new Uint8Array(await crypto.subtle.digest("SHA-256", new Uint8Array(digest)));
+  return "own:" + [...id.slice(0, 12)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function open(from) {
+  model = from.files ? await files(from.files) : from.hub ? await hub(from.hub) : await ours();
   check(engine.open(512));
+  const old = await kept("readonly", (s) => s.get(model)).catch(() => null);
+  if (!old) return [];
+  try {
+    give([old.learned]);
+    give([new TextEncoder().encode(old.lessons)]);
+    check(engine.recall());
+    return JSON.parse(old.lessons);
+  } catch {
+    check(engine.forget());
+    return [];
+  }
 }
 
 async function answer(question, untaught) {
@@ -60,23 +141,22 @@ async function answer(question, untaught) {
   }
 }
 
-async function teach(pair) {
+async function teach(lessons) {
   const began = performance.now();
-  giveJson(pair);
-  check(engine.lesson());
+  giveJson(lessons);
+  check(engine.lessons());
   while (!stop && check(engine.study())) {
     say({ study: JSON.parse(text()) });
     await breathe();
   }
   const end = stop ? { stopped: true } : JSON.parse(text());
-  say({ taught: { ...end, seconds: (performance.now() - began) / 1000 } });
+  say({ taught: { ...end, seconds: (performance.now() - began) / 1000, kept: await keep() } });
 }
 
-async function start() {
+async function start(from) {
   const { instance } = await WebAssembly.instantiateStreaming(fetch("teach.wasm"));
   engine = instance.exports;
-  await open();
-  say({ ready: true });
+  say({ ready: true, lessons: await open(from) });
 }
 
 let queue = Promise.resolve();
@@ -85,10 +165,23 @@ onmessage = ({ data: m }) => {
   if (m.stop) { stop = true; return; }
   next(async () => {
     stop = false;
-    if (m.start) await start();
+    if (m.start) await start(m.start);
     if (m.ask) await answer(m.ask, !!m.untaught);
     if (m.teach) await teach(m.teach);
-    if (m.forget) check(engine.forget());
+    if (m.read) {
+      giveJson(m.read);
+      check(engine.file());
+      say({ found: JSON.parse(text()) });
+    }
+    if (m.export) {
+      check(engine.export());
+      const file = made();
+      postMessage({ file }, [file.buffer]);
+    }
+    if (m.forget) {
+      check(engine.forget());
+      await kept("readwrite", (s) => s.delete(model)).catch(() => {});
+    }
     if (!m.start) say({ done: true });
   });
 };
