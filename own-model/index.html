@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
 <title>Get your own model · Langrad</title>
-<meta name="description" content="Say what kind of AI model you need. Langrad finds the data, builds and tests it, and you get a model that runs on your own computer.">
+<meta name="description" content="Say what kind of AI model you need. Langrad writes examples for it, trains and tests it, and you get a model that runs on your own computer.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://langrad.com/own-model/">
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
@@ -13,10 +13,10 @@
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
-<nav class="site" aria-label="Main"><a class="logo" href="../" aria-label="Langrad, home"><img src="../icon.svg" alt="">Langrad</a><a href="../">Home</a><a href="../try/">Try it</a><a href="../teach/">Teach an AI</a><a href="../own-model/" aria-current="page">Get your own model</a><a href="https://market.langrad.com/">Marketplace</a><a class="load" href="../#download">Download</a></nav>
+<nav class="site" aria-label="Main"><a class="logo" href="../" aria-label="Langrad, home"><img src="../icon.svg" alt="">Langrad</a><a href="../">Home</a><a href="../try/">Try it</a><a href="../teach/">Teach an AI</a><a href="../own-model/" aria-current="page">Get your own model</a><a href="https://market.langrad.com/">Marketplace</a><a href="../earn/">Earn</a><a class="load" href="../#download">Download</a></nav>
 <main>
 <h1>Get your own model. <span>Made for you.</span></h1>
-<p class="lead">Say what you need it for. We find data that may be used for it, build the model on an open one, and test it. You get a model that runs on your own computer.</p>
+<p class="lead">Say what you need it for. We write examples for your task, train an open model on them, and test it. You get a model that runs on your own computer.</p>
 <p class="closed" id="closed" hidden><b>Orders are not open yet.</b> You can already choose and see the price. Nothing is ordered, saved or paid. Below you read how it will work.</p>
 
 <form id="order" novalidate>
@@ -57,33 +57,53 @@
 
 <section aria-labelledby="h-price">
 <h2 id="h-price"><i>3</i> Price</h2>
+<fieldset><legend>Pay with</legend><div id="pays"></div></fieldset>
 <div class="card">
 <p id="summary">Choose a kind of model to see its price.</p>
 <p class="price"><b id="price">–</b> <span id="final"></span></p>
-<p class="note">You pay once, with ETH from your own wallet. Paying with a Langrad token comes when there is one. If we cannot build a model that passes its test, you get the money back.</p>
+<p class="note">You pay once, from your own wallet, with ETH or with <a href="../token/">GRAD</a>. If we cannot build a model that passes its test, you get the money back.</p>
+<p class="note">The payment goes to the contract Orders on Robinhood Chain, at <code>0xebc34523cEeD46d6089D4a206C66067fFD3d7823</code>. It holds the money until your model is delivered. If nothing is delivered in seven days, anybody can send it back to you.</p>
+</div>
+<div id="wallet" hidden>
+<p class="note" id="wallet-note"></p>
+<div id="wallets"></div>
 </div>
 <button id="go">Check my order</button>
 <p id="result" role="status" aria-live="polite"></p>
 </section>
 </form>
 
+<section id="mine" aria-labelledby="h-mine">
+<h2 id="h-mine">Your orders</h2>
+<p class="note" id="mine-note">Orders started in this browser. Building starts by itself once the payment is on the chain and can take a few hours. You can close this page and come back.</p>
+<div id="orders"></div>
+<p class="note">Another browser, or no list here? <button type="button" class="quiet" id="again">Find my orders with my wallet</button></p>
+<div id="again-wallets"></div>
+<p class="note" id="again-say" role="status"></p>
+</section>
+
 <section class="how">
 <h2>How it is made</h2>
 <ol>
-<li><b>Data.</b> We search public data for your subject and take only what its licence allows us to use. Where there is too little, a larger model writes more examples, and bad ones are sorted out.</li>
-<li><b>Building.</b> Your model is built on an open model of the size you chose. Where it needs training, that happens on graphics cards that we rent.</li>
-<li><b>Test.</b> It answers 100 general questions and a test for its own task. If it fails, we build again or pay you back.</li>
-<li><b>Yours.</b> It arrives in the Langrad app as a worker, and as a file for Ollama. It then runs on your computer, also without internet.</li>
+<li><b>Examples.</b> A larger open model writes about 100 questions with good answers for your task. Broken and repeated ones are sorted out. No person checks them.</li>
+<li><b>Training.</b> An open model of the size you chose learns them on a graphics card that we rent for your order.</li>
+<li><b>Test.</b> It answers 10 questions it never saw in training, and a larger model judges the answers. General questions show whether training damaged it. If it fails, we train again, more gently. If the untrained model with instructions does better, you get that one, and we tell you. If nothing passes, you get your money back.</li>
+<li><b>Yours.</b> You download it here, with the results of the test, for 30 days. It is a file for Ollama that also opens in the Langrad app. It runs on your computer, also without internet.</li>
 </ol>
+<h2>Use it online too</h2>
+<p>As soon as your payment is on the chain, you can use your model on this page: 200 answers with Small, 500 with Medium. Online, the answers come from DeepSeek V3.2, an open model on a server, with the instructions of your order. The file you download is a different, smaller model, and its answers are simpler.</p>
+<h2>Rather do it yourself?</h2>
+<p>With GRAD you can also <a href="../gpu/">rent a graphics card by the minute</a>: use DeepSeek R1 there, or let a Qwen3 model learn examples that you wrote yourself.</p>
 <h2>What to know before</h2>
 <ul>
 <li>These are small models. They make mistakes and state wrong things with confidence. Check what matters.</li>
 <li>No model here gives advice about money, health or law, and none can foresee a market.</li>
-<li>What you write in this form goes to our server and to the machines that build your model. What you later ask your model stays on your computer.</li>
+<li>What you write in this form goes to our server and to the machines that build your model. What you ask the downloaded model stays on your computer. What you ask online goes through our server and the AI Gateway of Vercel to a company that runs DeepSeek.</li>
+<li>You pay from your own wallet, on Robinhood Chain. This page never sees a key: your wallet shows each payment and asks you. A payment and the address of your wallet are public on the chain.</li>
 </ul>
 </section>
 </main>
-<footer class="end"><a href="../">Home</a><a href="../docs/">Docs</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></footer>
+<footer class="end"><p class="grad"><b>$GRAD</b><code>0xFEFC6652B039FE99046Fc07EF1B7B6DE9B99E883</code><a class="trade" href="https://ponsfamily.com/launchpad/0xfefc6652b039fe99046fc07ef1b7b6de9b99e883" rel="noopener">Trade</a></p><a href="../">Home</a><a href="../docs/">Docs</a><a href="../earn/">Earn</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><span class="social"><a href="https://x.com/useLangrad" rel="me noopener" aria-label="Langrad on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://github.com/useLangrad" rel="me noopener" aria-label="Langrad on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></span></footer>
 <script type="module" src="page.js"></script>
 </body>
 </html>

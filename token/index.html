@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>The GRAD token · Langrad</title>
+<meta name="description" content="What the GRAD token of Langrad is for, what holders get, how paying with it burns it, and its contract address.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://langrad.com/token/">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="../read.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<nav class="site" aria-label="Main"><a class="logo" href="../" aria-label="Langrad, home"><img src="../icon.svg" alt="">Langrad</a><a href="../">Home</a><a href="../docs/">Docs</a><a href="../try/">Try it</a><a href="https://market.langrad.com/">Marketplace</a><a href="../earn/">Earn</a><a href="../token/" aria-current="page">Token</a><a class="load" href="../#download">Download</a></nav>
+<main id="main" class="legal">
+<p class="label">Token</p>
+<h1>GRAD, the token of Langrad.</h1>
+<p class="lead">What it is for, what holders get, and what happens when you pay with it. Last changed on 30 December 2026.</p>
+
+<div class="short">
+<h2>In short</h2>
+<ul>
+<li><b>GRAD is launched.</b> It is on Robinhood Chain at <code>0xFEFC6652B039FE99046Fc07EF1B7B6DE9B99E883</code>. Any other address is not ours.</li>
+<li><b>You do not need it.</b> The Langrad app is free and complete without the token.</li>
+<li><b>Holding 100,000 GRAD or more</b> gives you three times the answers of a day from Langrad Pro on <a href="../try/">langrad.com/try</a>, and the level Holder on the marketplace. There is one level and no higher ones.</li>
+<li><b>Paying with GRAD</b> gives extra answers from Langrad Pro: 10,000 GRAD for one pack. The tokens you pay go to the burn address and cannot come back. This opens when its contract is on the main network.</li>
+<li><b>A model made to order</b> can be paid with GRAD today.</li>
+</ul>
+</div>
+
+<section id="mine" aria-labelledby="h-mine">
+<h2 id="h-mine">Your wallet</h2>
+<p>Connect the wallet that holds your GRAD and sign a short text. It moves nothing and allows nothing on the chain: it only shows that the wallet is yours. This browser keeps it for 30 days and sends it with your questions on <a href="../try/">langrad.com/try</a>.</p>
+<div class="card" id="pass">
+<p id="pass-state">Looking for a wallet in this browser …</p>
+<div id="pass-do"></div>
+<p id="pass-say" role="status" aria-live="polite"></p>
+</div>
+<div class="card" id="burn" hidden>
+<p><b>Extra answers.</b> One pack costs 10,000 GRAD and gives as many answers as a visitor without the token gets in a day. A pack does not end with the day. The tokens go to the burn address in the same transaction. A burn cannot be undone or paid back.</p>
+<p><label for="packs">Packs</label> <input id="packs" type="number" min="1" max="100" value="1" inputmode="numeric"> <button id="burn-go" type="button">Burn 10,000 GRAD</button></p>
+<p id="burn-say" role="status" aria-live="polite"></p>
+</div>
+</section>
+
+<section id="address">
+<h2>Contract address</h2>
+<div class="scroll"><table>
+<tbody>
+<tr><th>Address</th><td><code>0xFEFC6652B039FE99046Fc07EF1B7B6DE9B99E883</code></td></tr>
+<tr><th>Launched</th><td>Through Pons: <a href="https://ponsfamily.com/launchpad/0xfefc6652b039fe99046fc07ef1b7b6de9b99e883">its page there</a></td></tr>
+<tr><th>Symbol</th><td>GRAD</td></tr>
+<tr><th>Chain</th><td>Robinhood Chain, chain number 4663</td></tr>
+<tr><th>Supply</th><td>1,000,000,000 at the launch, and never more. Burned tokens are gone for good</td></tr>
+</tbody>
+</table></div>
+<p>Anybody can make a token with the same name and symbol. Only the address tells them apart. Copy it from this page, and compare every letter before you send anything. The same address is on the <a href="../">home page</a>.</p>
+</section>
+
+<section id="how">
+<h2>How it works</h2>
+<p>There are two ways to use GRAD. You can do one, both or neither.</p>
+<ol>
+<li><b>Hold it.</b> Keep 100,000 GRAD or more in your own wallet and connect it above. You then get three times the answers of a day from Langrad Pro on this website. Sign in on the <a href="https://market.langrad.com/">marketplace</a> with the same wallet and it shows your level. The tokens stay in your wallet the whole time.</li>
+<li><b>Pay with it.</b> Pay for extra answers with GRAD. The tokens go through a contract, the Vault, straight to the burn address <code>0x000000000000000000000000000000000000dEaD</code>. Nobody has the key of that address. The Vault never holds a token, has no owner, and nobody can take anything out of it, and neither can we.</li>
+</ol>
+</section>
+
+<section id="holders">
+<h2>What holders get</h2>
+<p>The website and the marketplace look at how many tokens your wallet holds. They never ask for a key and move nothing: you sign a short text.</p>
+<ul>
+<li><b>One level, from 100,000 GRAD.</b> More tokens do not give a higher level.</li>
+<li><b>Three times the answers from Langrad Pro.</b> Langrad Pro is the large model on <a href="../try/">langrad.com/try</a> that runs on our server. A visitor without the token gets a number of answers a day; a holder gets three times as many.</li>
+<li><b>Counted when you ask.</b> The website reads what your wallet holds when you ask, at most every five minutes. If you hold less than 100,000 then, you are a visitor like any other.</li>
+<li><b>Answers end with the day.</b> What you did not use is not carried over. A new day starts at 00:00 UTC.</li>
+<li><b>There is a limit for all.</b> The website gives only so many answers in a day to everybody together. Holders may go further than visitors, but not without end. The app on your own computer has no limit at all.</li>
+<li><b>The level Holder on the marketplace.</b> It gives no units there yet: their number is not set.</li>
+</ul>
+</section>
+
+<section id="compare">
+<h2>With and without the token</h2>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Without GRAD</th><th>Holding 100,000 or more</th><th>Paying with GRAD</th></tr></thead>
+<tbody>
+<tr><th>The Langrad app</th><td>Free and complete</td><td>The same</td><td>The same</td></tr>
+<tr><th>Models on your own device, on the website</th><td>Free, no limit</td><td>The same</td><td>The same</td></tr>
+<tr><th>Answers from Langrad Pro in a day</th><td>The free number</td><td>Three times as many</td><td>The free number, and your packs after it</td></tr>
+<tr><th>Extra answers that do not end with the day</th><td>No</td><td>Only if you also pay</td><td>Yes, one pack for 10,000 GRAD, once paying is open</td></tr>
+<tr><th>Free workers on the marketplace</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th>The level Holder on the marketplace</th><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><th>A model made to order</th><td>Paid with ETH</td><td>Paid with ETH or GRAD</td><td>Paid with ETH or GRAD</td></tr>
+<tr><th>What happens to your tokens</th><td>You have none</td><td>They stay in your wallet</td><td>They go to the burn address</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section id="pay">
+<h2>Paying with GRAD, and burning</h2>
+<p>What you pay for extra answers is sent to the burn address, where nobody can move it again. Each burn is a transaction on the chain that everybody can look up. The number of tokens the token itself reports does not fall by this; the burned ones only cannot move any more.</p>
+<p>One pack of extra answers costs 10,000 GRAD. A burn cannot be undone and is not paid back, also not after a mistake. Paying opens here when the Vault is on the main network; its address will stand in the table below.</p>
+<p>There are two more uses, and neither burns. Somebody who shares a worker through a link can ask GRAD for its answers; those tokens go straight to that creator. And a <a href="../own-model/">model made to order</a> can be paid with GRAD: 65,000, 130,000 or 325,000 GRAD by its size. That fee goes to Langrad when the model is delivered, and back to you when it is not.</p>
+</section>
+
+<section id="today">
+<h2>What exists today</h2>
+<div class="scroll"><table>
+<thead><tr><th>Part</th><th>Today</th></tr></thead>
+<tbody>
+<tr><td>The token</td><td>Launched, on Robinhood Chain</td></tr>
+<tr><td>More answers from Langrad Pro for holders</td><td>Open on this website</td></tr>
+<tr><td>The level for holders on the marketplace</td><td>Built. The marketplace reads it from the chain</td></tr>
+<tr><td>Units for holders on the marketplace</td><td>Built and tested on a test chain. None are given until their number is set</td></tr>
+<tr><td>GRAD for minutes on a rented graphics card</td><td>Open, on <a href="../gpu/">langrad.com/gpu</a>. Paid to the same contract as a model made to order</td></tr>
+<tr><td>GRAD for a model made to order</td><td>Open. The contract is on the main network at <code>0xebc34523cEeD46d6089D4a206C66067fFD3d7823</code></td></tr>
+<tr><td>The Vault that sends what is paid to the burn address</td><td>Built and tested, also with GRAD on a copy of the main network. Not on the main network yet, so extra answers cannot be paid</td></tr>
+<tr><td>Buying credits with GRAD on the marketplace</td><td>Built and tested on a test chain. Closed: its contracts are not on the main network</td></tr>
+<tr><td>GRAD for the answers of a shared worker</td><td>Built and tested on a test chain</td></tr>
+<tr><td>Audit of the contracts</td><td>Not done. The contract for orders takes real money without one; its source and its tests are public</td></tr>
+</tbody>
+</table></div>
+<p>The contracts and the books of the marketplace are public: <a href="https://github.com/useLangrad/langrad-market">github.com/useLangrad/langrad-market</a>.</p>
+</section>
+
+<section id="questions">
+<h2>Questions</h2>
+<h3>Where can I buy GRAD?</h3>
+<p>It was launched through Pons on Robinhood Chain: <a href="https://ponsfamily.com/launchpad/0xfefc6652b039fe99046fc07ef1b7b6de9b99e883">its page there</a>. Compare the address with this page first. Langrad does not sell it to you, and nobody from Langrad will write to you to offer it.</p>
+<h3>Do I have to lock my tokens?</h3>
+<p>No. They stay in your own wallet and you can move them at any time. When you hold less than 100,000, you are a visitor like any other until you hold them again.</p>
+<h3>Can burned tokens come back?</h3>
+<p>No.</p>
+<h3>Will Langrad ever ask for my key or my seed words?</h3>
+<p>No. Signing in is a short signed text that moves nothing. Anybody who asks for your key is not us.</p>
+</section>
+
+<section id="risk">
+<h2>Not advice</h2>
+<p>GRAD is for using Langrad. It is not a share in a company and no promise of profit. Its price can fall to nothing. This page is no advice to buy or sell anything. Whether you may hold such a token depends on the law where you live.</p>
+</section>
+</main>
+<footer class="end"><p class="grad"><b>$GRAD</b><code>0xFEFC6652B039FE99046Fc07EF1B7B6DE9B99E883</code><a class="trade" href="https://ponsfamily.com/launchpad/0xfefc6652b039fe99046fc07ef1b7b6de9b99e883" rel="noopener">Trade</a></p><a href="../">Home</a><a href="../docs/">Docs</a><a href="../earn/">Earn</a><a href="../token/" aria-current="page">Token</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="https://github.com/useLangrad/langrad-app/security/policy">Security</a></footer>
+<script type="module" src="page.js"></script>
+</body>
+</html>

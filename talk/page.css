@@ -20,8 +20,8 @@ h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1; letter-spacing: -.04
 #talk p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 46em; }
 .you { align-self: flex-end; background: #232322; border-radius: 18px; padding: .7rem 1.1rem; }
 .said { color: var(--soft); border-left: 2px solid #6f6f6c; padding-left: 1rem; } .wrong { color: #ff9a8c !important; }
-form { display: flex; gap: .7rem; align-items: end; padding-bottom: .8rem; position: sticky; bottom: 0; background: #000; }
-textarea { flex: 1; min-width: 0; font: inherit; color: #fff; background: #111; border: 1px solid #6f6f6c; border-radius: 22px; padding: .7rem 1.1rem; resize: none; max-height: 9rem; field-sizing: content; }
+form { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .7rem; align-items: end; padding-bottom: .8rem; position: sticky; bottom: 0; background: #000; }
+textarea { flex: 1 1 14rem; min-width: 0; font: inherit; color: #fff; background: #111; border: 1px solid #6f6f6c; border-radius: 22px; padding: .7rem 1.1rem; resize: none; max-height: 9rem; field-sizing: content; }
 button, .open { font: 500 .95rem/1 Geist, system-ui, sans-serif; color: #000; background: #fff; border: 1px solid #fff; border-radius: 99px; padding: .9rem 1.4rem; cursor: pointer; text-decoration: none; }
 button:hover, .open:hover { background: #cfcfcc; } button:disabled { opacity: .45; cursor: default; }
 .ghost { background: transparent; color: #fff; } .ghost:hover { color: #000; background: #fff; }

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; manifest-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="version" content="02cc0c40">
+<title>Langrad on your phone</title>
+<meta name="description" content="Chat with an AI and teach your own, on your phone. Nothing from a store.">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Langrad">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4.500 4v-4H4z"/></symbol>
+  <symbol id="i-teach" viewBox="0 0 24 24"><path d="m4 20 1-4.500L16 4.500 19.500 8 8.500 19zM13.500 7l3.500 3.500"/></symbol>
+  <symbol id="i-mine" viewBox="0 0 24 24"><path d="m12 3.500 7.500 4.250v8.500L12 20.500l-7.500-4.250v-8.500zM4.500 7.750 12 12l7.500-4.250M12 12v8.500"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 8h9m5 0h2M4 16h2m5 0h9"/><circle cx="15.500" cy="8" r="2.500"/><circle cx="8.500" cy="16" r="2.500"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.500M8 7l4-4 4 4M8 10H5.500v10.500h13V10H16"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path d="M12 5.500v.01M12 12v.01M12 18.500v.01"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5.500M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></symbol>
+  <symbol id="i-new" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+</svg>
+
+<div id="news" role="status"><p hidden><span id="news-more">New version.</span> <button type="button" id="restart">Restart</button></p></div>
+
+<main id="door" hidden>
+  <div class="in">
+    <img src="../icon.svg" alt="" width="72" height="72">
+    <h1>Langrad on your phone.</h1>
+    <p class="lead">Chat with an AI and teach your own. Nothing from a store.</p>
+    <div data-for="phone" hidden>
+      <button type="button" class="pill" id="add">Add to phone</button>
+      <button type="button" class="quiet" data-here>Use it here</button>
+    </div>
+    <p id="added" role="status"></p>
+    <div id="moves" class="card" hidden><p>You already taught your AI on this page. The app on your home screen starts empty: iPhone does not move your lessons. Download them first if you want to keep a copy.</p><button type="button" class="pill ghost" id="first">Download the lessons</button><p id="first-told" class="soft" role="status"></p></div>
+    <div data-for="inside" hidden>
+      <p id="open-in"></p>
+      <button type="button" class="pill" data-copy>Copy link</button>
+      <p class="address">langrad.com/app/</p>
+      <button type="button" class="quiet" data-here>Use it here</button>
+    </div>
+    <div data-for="computer" hidden>
+      <img class="qr" src="qr.svg" alt="QR code with the address langrad.com/app" width="200" height="200">
+      <p>Scan this with the camera of your phone.</p>
+      <a class="quiet" href="../#download">Langrad for your computer</a>
+    </div>
+  </div>
+</main>
+
+<div id="app" hidden>
+  <header><h1 id="title"></h1><button type="button" class="round" id="set" aria-label="Settings"><svg aria-hidden="true"><use href="#i-set"/></svg></button></header>
+  <main id="rooms">
+    <section id="chat" data-name="Chat" aria-labelledby="title" hidden>
+      <div class="bar">
+        <button type="button" id="who" aria-haspopup="dialog"><b id="who-name"></b><small id="who-place"></small><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+        <button type="button" class="round" id="old" aria-label="Your chats"><svg aria-hidden="true"><use href="#i-list"/></svg></button>
+        <button type="button" class="round" id="new" aria-label="New chat"><svg aria-hidden="true"><use href="#i-new"/></svg></button>
+      </div>
+      <div id="talk" tabindex="-1"></div>
+      <div id="away" role="status" hidden><p>Langrad Pro needs internet. Your own AI in Teach still works.</p><button type="button" class="pill ghost" id="own">Open Teach</button></div>
+      <form id="write"><textarea id="text" rows="1" maxlength="2000" dir="auto" enterkeyhint="send" placeholder="Ask anything" aria-label="Your message"></textarea><button id="send" aria-label="Send"><svg aria-hidden="true"><use href="#i-send"/></svg></button></form>
+      <p id="foot"></p>
+      <p id="said" class="sr" role="status"></p>
+    </section>
+    <section id="teach" data-name="Teach" aria-labelledby="title" hidden>
+      <p id="wrong" role="alert" hidden></p>
+      <div id="begin" class="start">
+        <h2>Teach an AI something only you know.</h2>
+        <p class="soft">Ask it, write the right answer, and it learns in front of you. What you write here stays on this phone.</p>
+        <div id="apart" class="card" hidden><p>Add Langrad to your home screen first. iPhone keeps what you teach here apart from the app.</p><button type="button" class="pill ghost" id="add-first">Show me how</button></div>
+        <button type="button" class="pill" id="get">Download the model</button>
+        <p class="soft" id="size">A download of about 11 MB, once. It is Langrad Tiny, our own very small model. It knows little and is often wrong. That is why you teach it.</p>
+      </div>
+      <div id="load" class="start" role="status" hidden>
+        <h2 id="loading"></h2><progress id="loaded" max="1" aria-label="Download"></progress><p class="soft" id="percent"></p>
+      </div>
+      <div id="work" hidden>
+        <form id="ask"><label for="question">Ask something it cannot know</label>
+          <div class="ask"><input id="question" maxlength="200" autocomplete="off" enterkeyhint="go" placeholder="What is my dog called?"><button class="pill">Ask</button></div></form>
+        <div id="answer" hidden>
+          <div class="card"><h3>It says</h3><p id="says" aria-live="polite"></p></div>
+          <form id="teach-it" class="card"><label for="right">It should say</label><textarea id="right" rows="3" maxlength="400" placeholder="Your dog is called Bruno."></textarea><button class="pill">Teach it</button></form>
+        </div>
+        <div id="learn" class="card" hidden><h3 id="step" role="status"></h3><progress id="learned" max="1" aria-label="Learning"></progress><p class="soft">It also practises ordinary conversations, so that it forgets less.</p><button type="button" class="pill ghost" id="stop">Stop</button></div>
+        <div id="result" hidden>
+          <div class="card"><h3>Before</h3><p id="before"></p></div>
+          <div class="card new"><h3>After</h3><p id="after" aria-live="polite"></p></div>
+          <p class="soft" id="facts"></p>
+          <button type="button" class="pill ghost" id="more">Teach it something else</button>
+        </div>
+        <div id="found" class="card" hidden><h3>From your file</h3><p id="found-what"></p><button type="button" class="pill" id="found-teach">Teach these</button><button type="button" class="pill ghost" id="found-not">Not now</button></div>
+        <div id="file"><button type="button" class="pill ghost" id="choose">Load lessons from a file</button><input id="chosen" type="file" aria-label="File with lessons" hidden></div>
+        <p class="soft end">What you write here stays on this phone. Ask in other words and it may be wrong again.</p>
+      </div>
+    </section>
+    <section id="mine" data-name="My AI" aria-labelledby="title" hidden>
+      <div class="empty" id="none"><p>Nothing yet. What you teach your AI will be here.</p><button type="button" class="pill" id="to-teach">Teach it</button></div>
+      <div id="known" hidden>
+        <h2 id="count"></h2><p class="soft" id="stays"></p>
+        <ol id="list"></ol>
+        <p id="told" role="status"></p>
+        <button type="button" class="pill" id="take" hidden>Save the file</button>
+        <button type="button" class="pill" id="model">Download your AI</button>
+        <button type="button" class="pill ghost" id="pairs">Download the lessons</button>
+        <button type="button" class="pill ghost" id="forget">Forget everything</button>
+        <p class="soft">Your AI is a GGUF file for Ollama, LM Studio or Langrad on a computer. The lessons are a file for the Langrad app on a computer, where a larger model can learn them.</p>
+      </div>
+    </section>
+  </main>
+  <nav aria-label="Main">
+    <button type="button" data-room="chat"><svg aria-hidden="true"><use href="#i-chat"/></svg>Chat</button>
+    <button type="button" data-room="teach"><svg aria-hidden="true"><use href="#i-teach"/></svg>Teach</button>
+    <button type="button" data-room="mine"><svg aria-hidden="true"><use href="#i-mine"/></svg>My AI</button>
+  </nav>
+</div>
+
+<dialog id="steps-iphone" aria-labelledby="t-iphone">
+  <h2 id="t-iphone" tabindex="-1" autofocus>Add Langrad to your phone</h2>
+  <ol>
+    <li><svg aria-hidden="true"><use href="#i-share"/></svg><p>Tap <b>Share</b>. <small>It can be behind the three dots.</small></p></li>
+    <li><svg aria-hidden="true"><use href="#i-add"/></svg><p>Tap <b>Add to Home Screen</b>. <small>Scroll down to find it.</small></p></li>
+    <li><svg aria-hidden="true"><use href="#i-check"/></svg><p>Tap <b>Add</b>.</p></li>
+  </ol>
+  <p class="soft">Not there? Open this page in Safari.</p>
+  <div class="row"><button type="button" class="pill" data-close>Got it</button><button type="button" class="pill ghost" data-copy>Copy link</button></div>
+</dialog>
+
+<dialog id="steps-android" aria-labelledby="t-android">
+  <h2 id="t-android" tabindex="-1" autofocus>Add Langrad to your phone</h2>
+  <ol>
+    <li><svg aria-hidden="true"><use href="#i-dots"/></svg><p>Open the <b>Menu</b> of your browser.</p></li>
+    <li><svg aria-hidden="true"><use href="#i-add"/></svg><p>Tap <b>Add to Home screen</b>.</p></li>
+  </ol>
+  <p class="soft">Not there? Open this page in Chrome.</p>
+  <div class="row"><button type="button" class="pill" data-close>Got it</button><button type="button" class="pill ghost" data-copy>Copy link</button></div>
+</dialog>
+
+<dialog id="sure" aria-labelledby="t-sure">
+  <h2 id="t-sure" tabindex="-1" autofocus>Forget everything?</h2>
+  <p class="soft">Your AI loses all you taught it. This cannot be undone.</p>
+  <div class="row"><button type="button" class="pill ghost" data-close>Keep it</button><button type="button" class="pill" id="yes" data-close>Forget</button></div>
+</dialog>
+
+<dialog id="models" aria-labelledby="t-models">
+  <h2 id="t-models" tabindex="-1" autofocus>Who answers</h2>
+  <div id="model-list"></div>
+  <button type="button" class="pill" data-close>Close</button>
+</dialog>
+
+<dialog id="chats" aria-labelledby="t-chats">
+  <h2 id="t-chats" tabindex="-1" autofocus>Your chats</h2>
+  <div id="chat-list"></div>
+  <p class="soft" id="chat-note"></p>
+  <div class="row"><button type="button" class="pill" id="new-too" data-close>New chat</button><button type="button" class="pill ghost" data-close>Close</button></div>
+</dialog>
+
+<dialog id="settings" aria-labelledby="t-settings">
+  <h2 id="t-settings" tabindex="-1" autofocus>Settings</h2>
+  <dl><div><dt>Storage used</dt><dd id="used"></dd></div><div><dt>Version</dt><dd id="version"></dd></div></dl>
+  <ul>
+    <li><a href="../privacy/" target="_blank" rel="noopener">Privacy</a></li>
+    <li><a href="../terms/" target="_blank" rel="noopener">Terms</a></li>
+    <li><a href="https://github.com/useLangrad/langrad" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a href="../gpu/" target="_blank" rel="noopener">Rent a GPU <small>on the website</small></a></li>
+    <li><a href="https://market.langrad.com/" target="_blank" rel="noopener">Marketplace <small>on the website</small></a></li>
+  </ul>
+  <button type="button" class="pill" data-close>Close</button>
+</dialog>
+<script type="module" src="page.js"></script>
+</body>
+</html>

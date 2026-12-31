@@ -5,6 +5,8 @@ let busy = false;
 let question = "";
 let into; // where the answer that is being written goes
 let losses = [];
+// Where lessons are learned: the graphics card if the browser gives one to pages.
+let where = "on one core of this device";
 const STAYS = "They stay in this browser, on this device, until you press Forget everything.";
 let found = []; // lessons read from a file
 let after; // what to do once the engine is free
@@ -38,7 +40,8 @@ worker.onmessage = ({ data: m }) => {
     for (const l of m.lessons) lessons.set(l.question, l.answer);
     if (lessons.size) $("stays").textContent = STAYS;
     show();
-    state("Ready, on this device");
+    where = m.card ? `on the graphics card of this device${m.name ? ` (${m.name})` : ""}` : "on one core of this device";
+    state(m.card ? `Ready, ${where}` : "Ready, on this device");
     $("begin").hidden = true;
     $("work").hidden = false;
     working(false);
@@ -73,10 +76,10 @@ worker.onmessage = ({ data: m }) => {
     $("stays").textContent = t.kept ? STAYS : "This browser does not let the page keep them, so they last until you close it.";
     $("facts").textContent = t.stopped
       ? "You stopped it, so it may know only part of your answer."
-      : `${t.known ? "Learned" : "Not fully learned"} after ${t.updates} updates in ${t.seconds.toFixed(0)} seconds, on one core of this device.`;
+      : `${t.known ? "Learned" : "Not fully learned"} after ${t.updates} updates in ${t.seconds.toFixed(0)} seconds, ${t.card ? where : "on one core of this device"}.`;
   }
   if (m.done) {
-    state("Ready, on this device");
+    state(where.startsWith("on the graphics card") ? `Ready, ${where}` : "Ready, on this device");
     working(false);
     const go = after;
     after = undefined;

@@ -102,11 +102,16 @@ async function list() {
 
 function visit() {
   $("visit").hidden = false;
-  let relays;
-  // Kept only for workers with terms, which must know a visitor again.
+  let relays, to, me;
+  // Kept only for workers with terms, which must know a visitor again, and
+  // while a question waits at the away desk, to open its answer.
   const place = `visit-${location.hash}`;
-  const secret = localStorage.getItem(place) ?? random(32);
-  try { ({ relays } = run({ do: "visit", link: location.hash, random: secret })); } catch (e) {
+  const desk = `away-${location.hash}`;
+  let kept;
+  try { kept = JSON.parse(localStorage.getItem(desk)); } catch {}
+  if (typeof kept?.secret !== "string" || !Array.isArray(kept.asked)) kept = undefined;
+  const secret = kept?.secret ?? localStorage.getItem(place) ?? random(32);
+  try { ({ relays, to, me } = run({ do: "visit", link: location.hash, random: secret })); } catch (e) {
     $("name").textContent = "This link does not work";
     return state(e.message, true);
   }
@@ -115,6 +120,8 @@ function visit() {
   let known = false;
   let send;
   let lines = 0;
+  let away; // the card the worker left for the time its computer is off
+  let leaving = false; // the box now leaves questions at the away desk
 
   const ask = (question, wait, done) => {
     const id = random(16);
@@ -152,11 +159,18 @@ function visit() {
     let card;
     ask(undefined, 8000, (wrong) => {
       if (wrong || !card) {
-        state("Not here right now; trying again", true);
-        if (!$("name").textContent) $("name").textContent = "Is it here?";
-        return setTimeout(meet, 5000);
+        if (away) leave(); else {
+          state("Not here right now; trying again", true);
+          if (!$("name").textContent) $("name").textContent = "Is it here?";
+        }
+        return setTimeout(meet, away ? 20000 : 5000);
       }
       known = true;
+      const was = leaving;
+      if (was) line("said", "Its computer is back. It answers now.");
+      leaving = false;
+      $("go").textContent = "Send";
+      $("quick").hidden = true;
       state("Here now");
       document.title = `${card.name} · Langrad`;
       $("name").textContent = card.name;
@@ -164,7 +178,7 @@ function visit() {
       $("terms").textContent = card.terms;
       $("terms").hidden = $("trust").hidden = !card.terms;
       if (card.terms) localStorage.setItem(place, secret); else localStorage.removeItem(place);
-      if (card.hello) line("it", card.hello);
+      if (card.hello && !was) line("it", card.hello);
       free(true);
     });
     if (open) open.part = (p) => { card = p.card ?? card; };
@@ -177,11 +191,97 @@ function visit() {
     p.scrollIntoView({ block: "nearest" });
     return p;
   };
-  const free = (yes) => { $("go").disabled = !yes; $("question").disabled = !known; if (yes) $("question").focus(); };
+  const free = (yes) => { $("go").disabled = $("quick").disabled = !yes; $("question").disabled = !known && !leaving; if (yes) $("question").focus(); };
+
+  // ---- while its computer is off: the away desk (a server of Langrad)
+
+  const keep = () => { if (kept?.asked.length) localStorage.setItem(desk, JSON.stringify(kept)); else { localStorage.removeItem(desk); } };
+  const put = async (event) => {
+    const r = await fetch("/api/away/put", { method: "POST", body: JSON.stringify(event) });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).why ?? "The away desk does not answer.");
+  };
+  const box = async (key) => {
+    const r = await fetch(`/api/away/box?key=${key}`);
+    if (!r.ok) throw new Error("no desk");
+    return r.json();
+  };
+  // The box takes questions for later.
+  const leave = () => {
+    if (known || leaving) return;
+    leaving = true;
+    document.title = `${away.name} · Langrad`;
+    $("name").textContent = away.name;
+    $("about").textContent = [away.by && `shared by ${away.by}`, away.model].filter(Boolean).join(" · ");
+    state("Its computer is off");
+    line("said", `The computer of ${away.name} is off. Leave your question: it waits sealed, for a day at most, and ${away.name} answers when the computer is back. Open this page again in this browser to read the answer.`);
+    $("go").textContent = "Leave it";
+    $("quick").hidden = false;
+    free(true);
+  };
+  // What we left earlier, and what came back.
+  const earlier = async () => {
+    if (!kept) return;
+    kept.asked = kept.asked.filter((a) => a.at > now() - 90000);
+    let answers = [];
+    try { answers = (await box(me)).left; } catch { return; }
+    const read = [];
+    for (const event of answers) {
+      let r;
+      try { r = run({ do: "later", event, now: now() }); } catch { continue; }
+      const asked = r && kept.asked.find((a) => a.id === r.id);
+      if (!asked) continue;
+      asked.answer = { text: r.text, note: !!r.note };
+      read.push(event.id);
+    }
+    for (const a of kept.asked) {
+      line("you", a.question);
+      if (!a.answer) line("said", "Left for it. Its computer was not on since then.");
+      else if (a.answer.note) line("said", a.answer.text);
+      else { line("it", a.answer.text); line("said", "Its own answer, written when its computer was back."); }
+    }
+    // Read answers are erased at the desk and forgotten here.
+    kept.asked = kept.asked.filter((a) => !a.answer);
+    keep();
+    if (read.length) try { await put(run({ do: "done", ids: read, now: now(), random: random(32) }).event); } catch {}
+  };
+  // A quick answer from the assistant of this website, which is not the worker.
+  const quick = async (question) => {
+    line("said", `Quick answer from Langrad's general AI on this website. It is not ${away.name} and has not learned what ${away.name} learned.`);
+    const p = line("it", "");
+    try {
+      const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question: question.slice(0, 2000), turns: [] }) });
+      if (!r.ok) throw new Error((await r.text()).slice(0, 300) || "No quick answer right now.");
+      const text = new TextDecoder();
+      for (const from = r.body.getReader(); ;) {
+        const { done, value } = await from.read();
+        if (done) break;
+        p.textContent += text.decode(value, { stream: true });
+        p.scrollIntoView({ block: "nearest" });
+      }
+    } catch (e) { Object.assign(p, { className: "said wrong", textContent: e.message }); }
+  };
+  const leaveIt = async (question, also) => {
+    line("you", question);
+    free(false);
+    const id = random(16);
+    try {
+      await put(run({ do: "leave", id, question, turns: [], now: now(), random: random(56) }).event);
+      kept ??= { secret, asked: [] };
+      kept.asked.push({ id, question, at: now() });
+      keep();
+      line("said", `Left for ${away.name}, sealed. Open this page again in this browser for its answer; after a day the question is erased.`);
+    } catch (e) { line("said wrong", e.message); }
+    if (also) await quick(question);
+    free(true);
+  };
 
   $("form").onsubmit = (e) => {
     e.preventDefault();
     const question = $("question").value.trim();
+    if (question && leaving && !$("go").disabled) {
+      $("question").value = "";
+      return leaveIt(question, e.submitter?.id === "quick");
+    }
     if (!question || open || !known) return;
     if (!lines) return state("No connection; try again in a moment", true);
     $("question").value = "";
@@ -203,6 +303,8 @@ function visit() {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("form").requestSubmit(); }
   };
   state("Connecting to the relays");
+  earlier();
+  box(to).then(({ card }) => { if (card) away = run({ do: "away", event: card }); }).catch(() => {});
   const listen = () => run({ do: "ask", id: random(16), turns: [], now: now(), random: random(56) }).listen;
   send = connect(relays, listen, hear, (n) => { lines = n; if (!n) state("Connecting to the relays"); else setTimeout(meet, 500); });
 }

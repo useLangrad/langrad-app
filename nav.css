@@ -7,6 +7,9 @@
 .site .logo img { width: 26px; height: 26px; }
 .site .load { margin-inline-start: 6px; background: #fff; color: #000; font-weight: 500; } .site .load:hover { background: #cfcfcc; color: #000; }
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+/* Between a phone and a wide window the bar is too short for every link: the
+   logo already leads home, and the marketplace is another website. */
+@media (min-width: 47.51em) and (max-width: 60em) { .site .logo + a, .site a[href^="https://market"] { display: none; } }
 /* On a phone the links take a row of their own, all of them in sight. */
 @media (max-width: 47.5em) {
   .site { flex-wrap: wrap; height: auto; gap: 0; padding: 8px 10px; }
@@ -14,3 +17,9 @@
   .site .logo ~ a:not(.load) { order: 2; flex: 1 0 auto; margin-top: 6px; padding: 11px 6px; text-align: center; font-size: .84375rem; }
   .site::after { content: ""; order: 1; flex-basis: 100%; }
 }
+.social { display: flex; gap: .5rem; align-items: center; } .social a, .end .social a { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 99px; color: var(--soft); transition: color .25s, border-color .25s; } .social a:hover { color: #fff; border-color: rgb(255 255 255 / .4); } .social svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* The contract address of the token, at the foot of every page */
+.end .grad { flex: 0 0 100%; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem .7rem; margin: 0 0 .6rem; font-size: .85rem; color: #b0b0ad; }
+.end .grad b { color: #f5f5f4; font-weight: 500; } .end .grad code { font: .8rem "Geist Mono", ui-monospace, monospace; color: #f5f5f4; background: #1c1c1b; border-radius: 5px; padding: .25em .5em; overflow-wrap: anywhere; }
+.end a.trade { color: #000; background: #fff; border-radius: 99px; padding: .3rem 1rem; font-weight: 500; text-decoration: none; } .end a.trade:hover { background: #d5d5d2; }

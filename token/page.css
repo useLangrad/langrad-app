@@ -1,0 +1,8 @@
+#mine .card { background: linear-gradient(160deg, #1d1d1c, #0c0c0c 75%); border: 1px solid rgb(255 255 255 / .14); border-radius: 20px; padding: 1.2rem 1.3rem; margin: 1rem 0; }
+#mine .card p { margin: 0 0 .7rem; overflow-wrap: anywhere; } #mine .card p:last-child { margin: 0; } #mine .card p:empty { display: none; }
+#pass-do { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 .7rem; } #pass-do:empty { display: none; }
+#mine button { font: 500 .95rem/1 Geist, system-ui, sans-serif; color: #000; background: #fff; border: 1px solid #fff; border-radius: 99px; padding: .8rem 1.3rem; cursor: pointer; }
+#mine button:hover { background: #cfcfcc; } #mine button:disabled { opacity: .45; cursor: default; }
+#mine button.quiet { background: transparent; color: #fff; border-color: rgb(255 255 255 / .4); } #mine button.quiet:hover { background: #fff; color: #000; }
+#mine input { font: inherit; color: #fff; background: #0d0d0d; border: 1px solid rgb(255 255 255 / .25); border-radius: 12px; padding: .6rem .7rem; width: 5.5rem; margin: 0 .6rem; }
+#mine .bad { color: #ff9a8c; } #mine dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1.2rem; margin: 0 0 .7rem; } #mine dt { color: #a3a3a0; } #mine dd { margin: 0; }

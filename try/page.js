@@ -1,4 +1,5 @@
 import { card as coinCard, early } from "./card.js";
+import { KEY, PHRASE, phraseIn } from "./address.js";
 import { addressIn, look, told } from "./chain.js";
 import { RULES, concerns, facts } from "./market.js";
 import { unlooped } from "./loop.js";
@@ -49,6 +50,17 @@ const sealed = new Map(); // chat -> the encrypted text that is stored for it
 let chat = null; // the open one: { id, title, turns: [[question, answer, place, with prices, card]] }
 let model = kept("langrad-place", "server"); // the chosen one, a name in MODELS
 if (!Object.hasOwn(MODELS, model)) model = "server";
+// A question typed on the home page waits in sessionStorage, never in the
+// address. It is read once and erased at once, so that a reload asks nothing.
+const handed = (() => {
+  try {
+    const text = sessionStorage.getItem("langrad-ask");
+    sessionStorage.removeItem("langrad-ask");
+    return typeof text === "string" ? text.trim().slice(0, 2000) : "";
+  } catch { return ""; }
+})();
+// The home page says that the server answers. The chosen model stays kept for the next visit.
+if (handed) model = "server";
 const placeOf = (id) => (id === "server" ? "server" : "device");
 const local = () => model !== "server";
 let running = null; // { stop } while an answer is written
@@ -455,9 +467,10 @@ function choose(where) {
 async function fromServer(question, turns, signal, more, priced, seen) {
   const reply = await fetch("../api/ask", {
     method: "POST", headers: { "content-type": "application/json" }, signal,
-    body: JSON.stringify({ question, seen, turns: turns.slice(-6).map(([q, a]) => [q, a]) }),
+    // A holder of GRAD signed a pass on langrad.com/token; it gives more answers in a day.
+    body: JSON.stringify({ question, seen, turns: turns.slice(-6).map(([q, a]) => [q, a]), pass: kept("langrad-pass", undefined) }),
   }).catch((e) => { throw e.name === "AbortError" ? e : new Error("No connection to the server. Try again."); });
-  if (!reply.ok) throw new Error((await reply.text()).slice(0, 300));
+  if (!reply.ok) throw Object.assign(new Error((await reply.text()).slice(0, 300)), { used: reply.status === 429 });
   if (reply.headers.get("x-market")) priced();
   for (const reader = reply.body.pipeThrough(new TextDecoderStream()).getReader(); ;) {
     const { done, value } = await reader.read();
@@ -509,7 +522,8 @@ async function ask(question) {
   for (const b of document.querySelectorAll(".again")) b.hidden = true;
   const r = reply(where);
   r.article.classList.add("live");
-  $("talk").append(mine(question), r.article);
+  const asked = mine(question);
+  $("talk").append(asked, r.article);
   down();
   const stop = new AbortController();
   running = { stop: () => stop.abort() };
@@ -535,9 +549,17 @@ async function ask(question) {
       if (follow) down();
     });
   };
-  let wrong = "", priced = false, found, seen;
+  let wrong = "", priced = false, found, seen, secret = false, used = false;
   try {
-    if (about?.secret) throw new Error("This has the form of a private key, or of the number of a transaction. It was not sent anywhere. Never paste a private key into a website; whoever has it has the money. For a token or a wallet, use its address: 0x and 40 characters.");
+    // A key or a recovery phrase goes nowhere: not to a model, not into the
+    // saved chats, and it does not stay on the screen either.
+    const words = about?.secret ? KEY : await phraseIn(question) ? PHRASE : "";
+    if (words) {
+      secret = true;
+      asked.firstChild.textContent = "Not shown: it had the form of a secret.";
+      if (talk.title && !talk.turns.length) talk.title = "New chat";
+      throw new Error(words);
+    }
     if (barred(question)) throw new Error(BARRED);
     const { free, adult } = MODELS[where];
     if ((free || adult) && forbidden([...talk.turns.slice(-3).map(([q]) => q), question], adult)) throw new Error(REFUSED);
@@ -569,6 +591,7 @@ async function ask(question) {
     }
   } catch (e) {
     if (e.name !== "AbortError") wrong = e.message;
+    used = e.used === true;
   }
   running = null;
   text = MODELS[where].adult ? spoken(text, true) : text.trim();
@@ -594,7 +617,11 @@ async function ask(question) {
     r.article.classList.remove("live");
     r.article.append(el("p", { className: "wrong", role: "alert", textContent: wrong || "Stopped before an answer came." }));
     if (!text && chat === talk && !talk.turns.length) chat = null;
-    if (!text && wrong) $("text").value ||= question;
+    if (!text && wrong && !secret) $("text").value ||= question;
+    // Today's answers of the server are used up: what still answers is on this device, and in the app.
+    if (used) r.article.append(el("div", { className: "acts" },
+      button("Use a model on this device", (e) => { e.stopPropagation(); menu(true); $("models").querySelector('[data-place="device"]')?.focus(); }, "main"),
+      el("a", { href: "../#download", textContent: "Get the app" })));
   }
   show();
   if (near()) down();
@@ -670,3 +697,6 @@ if (local() && !gated()) order({ do: "look" });
 lookHere();
 readChats();
 if (matchMedia("(hover: hover)").matches) $("text").focus();
+// The words of recovery phrases, fetched now so that the check also works when the internet is gone later.
+import("./words.js").catch(() => {});
+if (handed) ask(handed);

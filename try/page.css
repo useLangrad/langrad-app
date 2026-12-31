@@ -108,7 +108,7 @@ h1 { font-size: clamp(2.1rem, 5vw, 3.400rem); font-weight: 500; line-height: 1.0
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; font-size: .84375rem; color: var(--soft); }
 .steps li { display: flex; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); transition: color .3s, border-color .3s; } .steps li.now { color: var(--ink); border-color: #fff; } .steps li.done { border-color: var(--soft); }
 .steps svg { width: 15px; display: none; } .steps .done svg { display: block; }
-.acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts button { border-radius: 99px; padding: 8px 18px; font-weight: 500; font-size: .9375rem; box-shadow: inset 0 0 0 1px var(--line); transition: background .2s; } .acts button:hover { background: var(--mine); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts button, .acts a { border-radius: 99px; padding: 8px 18px; font-weight: 500; font-size: .9375rem; text-decoration: none; box-shadow: inset 0 0 0 1px var(--line); transition: background .2s; } .acts button:hover, .acts a:hover { background: var(--mine); }
 .acts .main { background: #fff; color: #000; } .acts .main:hover { background: #cfcfcc; }
 
 #ask { padding: 0 24px 14px; } #ask > * { max-width: var(--column); margin-inline: auto; }
